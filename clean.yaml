@@ -403,6 +403,22 @@ proxies:
   servername: osxapps.itunes.apple.com
 - name: 日本-5
   type: vless
+  server: jpsb03.xn--9kqp42aims.top
+  port: 443
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: nxRLsmUNVvP8Vzmt19f_w1PeJ-9_iG_pHecDWxW8DxU
+    short-id: 60eebf51
+    support-x25519mlkem768: true
+  network: tcp
+  servername: osxapps.itunes.apple.com
+- name: 日本-6
+  type: vless
   server: jp03.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
   port: 443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
@@ -416,7 +432,7 @@ proxies:
     short-id: 94d3f4df
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-6
+- name: 日本-7
   type: vless
   server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
   port: 8443
@@ -428,7 +444,7 @@ proxies:
   client-fingerprint: safari
   network: tcp
   servername: cdn-jp01.download.pikoport.com
-- name: 日本-7
+- name: 日本-8
   type: vless
   server: 18.181.226.22
   port: 8443
@@ -440,7 +456,7 @@ proxies:
   client-fingerprint: safari
   network: tcp
   servername: cdn-jp01.download.pikoport.com
-- name: 日本-8
+- name: 日本-9
   type: vless
   server: jp-zouter.private.nowhere-backend.xyz
   port: 7397
@@ -458,7 +474,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: www.apple.com
-- name: 日本-9
+- name: 日本-10
   type: vless
   server: jp-zouter.private.nowhere-backend.xyz
   port: 7185
@@ -476,7 +492,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: swdist.apple.com
-- name: 日本-10
+- name: 日本-11
   type: vless
   server: jp-zouter.private.nowhere-backend.xyz
   port: 5226
@@ -494,7 +510,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-11
+- name: 日本-12
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -512,7 +528,7 @@ proxies:
     headers:
       Host: 9o40re2xvjlbd8ql.nowhere-backend.xyz
   servername: 9o40re2xvjlbd8ql.nowhere-backend.xyz
-- name: 日本-12
+- name: 日本-13
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -530,7 +546,7 @@ proxies:
     headers:
       Host: dxajlwmxtvpgtm19.nowhere-backend.xyz
   servername: dxajlwmxtvpgtm19.nowhere-backend.xyz
-- name: 日本-13
+- name: 日本-14
   type: vless
   server: cf.yfjc.sbs
   port: 443
