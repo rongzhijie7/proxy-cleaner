@@ -2,6 +2,7 @@
 import copy
 import gzip
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -69,8 +70,14 @@ REGIONS = {
     },
 }
 
-# 需要识别的节点前缀
+# 前缀顺序
 PREFIXES = ["NW", "PR", "IF"]
+
+# 需要测速的前缀
+SPEED_TEST_PREFIXES = ["NW", "IF"]
+
+# 不测速、随机抽取的前缀
+RANDOM_PREFIXES = ["PR"]
 
 
 # ============================================================
@@ -442,13 +449,13 @@ def test_node(node_name):
 
 
 # ============================================================
-# 10. 批量测速
+# 10. 只对 NW、IF 节点测速
 # ============================================================
 
 def test_nodes(candidates):
     test_list = []
 
-    for prefix in PREFIXES:
+    for prefix in SPEED_TEST_PREFIXES:
         for region in REGIONS:
             for node in candidates[(prefix, region)]:
                 test_list.append({
@@ -460,12 +467,12 @@ def test_nodes(candidates):
                 })
 
     if not test_list:
-        print("\n[警告] 没有符合条件的节点")
+        print("\n[信息] 没有 NW 或 IF 节点需要测速")
         return []
 
     print(
-        f"\n[信息] 共准备测速 "
-        f"{len(test_list)} 条节点"
+        f"\n[信息] NW、IF 待测速节点总数："
+        f"{len(test_list)}"
     )
 
     download_mihomo()
@@ -486,13 +493,13 @@ def test_nodes(candidates):
 
             if delay is not None:
                 print(
-                    f"[成功] {index}/{len(test_list)} "
+                    f"[测速成功] {index}/{len(test_list)} "
                     f"{original_name} "
                     f"{delay} ms"
                 )
             else:
                 print(
-                    f"[失败] {index}/{len(test_list)} "
+                    f"[测速失败] {index}/{len(test_list)} "
                     f"{original_name}"
                 )
 
@@ -513,10 +520,10 @@ def test_nodes(candidates):
 
 
 # ============================================================
-# 11. 每组保留延迟最低的两条
+# 11. NW、IF 按测速结果选择最快两条
 # ============================================================
 
-def select_nodes(tested_nodes):
+def select_speed_nodes(tested_nodes):
     selected = defaultdict(list)
 
     for item in tested_nodes:
@@ -532,18 +539,20 @@ def select_nodes(tested_nodes):
 
     result = []
 
-    print("\n========== 最终节点筛选 ==========")
+    print("\n========== NW、IF 测速筛选结果 ==========")
 
-    for prefix in PREFIXES:
+    for prefix in SPEED_TEST_PREFIXES:
         for region, info in REGIONS.items():
             key = (prefix, region)
 
             nodes = selected[key]
 
+            # 延迟从低到高排序
             nodes.sort(
                 key=lambda item: item["delay"]
             )
 
+            # 每个地区最多保留两条
             nodes = nodes[:MAX_NODES_PER_REGION]
 
             print(
@@ -570,17 +579,113 @@ def select_nodes(tested_nodes):
 
 
 # ============================================================
-# 12. 最终节点命名
+# 12. PR 节点随机抽取两条，不测速
+# ============================================================
+
+def select_random_nodes(candidates):
+    """
+    PR 节点不执行任何测速。
+
+    每个地区从原始候选节点中随机抽取最多两条。
+    不检查节点延迟，也不检查实际连通性。
+    """
+    result = []
+
+    print("\n========== PR 随机筛选结果 ==========")
+
+    for region, info in REGIONS.items():
+        nodes = candidates[("PR", region)]
+
+        if not nodes:
+            print(
+                f"\nPR / {region}{info['name']}: "
+                "没有候选节点"
+            )
+            continue
+
+        count = min(
+            MAX_NODES_PER_REGION,
+            len(nodes)
+        )
+
+        # 随机抽取，不进行测速
+        chosen = random.sample(
+            nodes,
+            count
+        )
+
+        print(
+            f"\nPR / {region}{info['name']}: "
+            f"随机抽取 {count} 条"
+        )
+
+        for index, node in enumerate(
+            chosen,
+            start=1
+        ):
+            print(
+                f"  {index}. {node['name']}"
+            )
+
+            result.append({
+                "node": node,
+                "prefix": "PR",
+                "region": region,
+            })
+
+    return result
+
+
+# ============================================================
+# 13. 合并三类筛选结果
+# ============================================================
+
+def combine_selected_nodes(speed_nodes, random_nodes):
+    """
+    最终顺序：
+    NW -> PR -> IF
+
+    每个前缀内部按地区顺序：
+    HK -> TW -> SG -> JP -> US
+    """
+    all_nodes = speed_nodes + random_nodes
+
+    prefix_order = {
+        prefix: index
+        for index, prefix in enumerate(PREFIXES)
+    }
+
+    region_order = {
+        region: index
+        for index, region in enumerate(REGIONS)
+    }
+
+    all_nodes.sort(
+        key=lambda item: (
+            prefix_order[item["prefix"]],
+            region_order[item["region"]],
+            item.get("delay", 0)
+            if item["prefix"] != "PR"
+            else 0
+        )
+    )
+
+    return all_nodes
+
+
+# ============================================================
+# 14. 最终节点命名
 # ============================================================
 
 def rename_nodes(selected_nodes):
     """
-    最终命名格式：
+    命名格式：
 
     国旗 + 地区代码 + 地区名称 + 前缀 + 两位序号
 
+    示例：
+
     🇭🇰HK香港NW01
-    🇭🇰HK香港NW02
     🇼🇸TW台湾NW01
     🇸🇬SG狮城PR01
     🇯🇵JP日本IF01
@@ -630,7 +735,7 @@ def rename_nodes(selected_nodes):
 
 
 # ============================================================
-# 13. 保存输出
+# 15. 保存输出
 # ============================================================
 
 def save_output(nodes):
@@ -675,7 +780,7 @@ def save_output(nodes):
 
 
 # ============================================================
-# 14. 主程序
+# 16. 主程序
 # ============================================================
 
 def main():
@@ -724,23 +829,33 @@ def main():
 
     candidates = filter_nodes(raw_nodes)
 
-    # 第三步：YouTube 测速
-    print("\n[步骤 3] YouTube 连通性测速")
+    # 第三步：NW、IF 测速
+    print("\n[步骤 3] NW、IF 使用 YouTube 测速")
 
     tested_nodes = test_nodes(candidates)
 
-    # 第四步：每组保留最快两条
-    print("\n[步骤 4] 每组保留最快两条")
+    speed_nodes = select_speed_nodes(tested_nodes)
 
-    selected_nodes = select_nodes(tested_nodes)
+    # 第四步：PR 随机抽取，不测速
+    print("\n[步骤 4] PR 随机抽取，不执行测速")
 
-    # 第五步：重新命名
-    print("\n[步骤 5] 重新命名节点")
+    random_nodes = select_random_nodes(candidates)
+
+    # 第五步：合并结果
+    print("\n[步骤 5] 合并筛选结果")
+
+    selected_nodes = combine_selected_nodes(
+        speed_nodes,
+        random_nodes
+    )
+
+    # 第六步：重新命名
+    print("\n[步骤 6] 重新命名节点")
 
     final_nodes = rename_nodes(selected_nodes)
 
-    # 第六步：生成配置
-    print("\n[步骤 6] 生成配置")
+    # 第七步：生成配置
+    print("\n[步骤 7] 生成配置")
 
     save_output(final_nodes)
 
