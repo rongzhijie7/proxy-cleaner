@@ -1,25 +1,7 @@
 proxies:
-- name: HK备用01
+- name: 🇭🇰HK香港NW01
   type: vless
-  server: hk-sakura.private.nowhere-backend.xyz
-  port: 9417
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
-  udp: true
-  flow: xtls-rprx-vision
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  reality-opts:
-    public-key: evMHV07qo64e9jr6BeoeY0Oved-zo0gG8Wpq5-klMgM
-    short-id: ad22ba9b52d7435d
-  client-fingerprint: chrome
-  network: tcp
-  servername: dl.google.com
-- name: HK备用02
-  type: vless
-  server: hk-sakura.private.nowhere-backend.xyz
+  server: aws-sg-apccd.domestic.nowhere-backend.xyz
   port: 8850
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
   alterId: 0
@@ -35,9 +17,27 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: gateway.icloud.com
-- name: TW备用01
+- name: 🇭🇰HK香港NW02
   type: vless
-  server: hk-sakura.private.nowhere-backend.xyz
+  server: aws-sg-apccd.domestic.nowhere-backend.xyz
+  port: 9417
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: evMHV07qo64e9jr6BeoeY0Oved-zo0gG8Wpq5-klMgM
+    short-id: ad22ba9b52d7435d
+  client-fingerprint: chrome
+  network: tcp
+  servername: dl.google.com
+- name: 🇼🇸TW台湾NW01
+  type: vless
+  server: aws-sg-apccd.domestic.nowhere-backend.xyz
   port: 5045
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
   alterId: 0
@@ -53,9 +53,9 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: gateway.icloud.com
-- name: TW备用02
+- name: 🇼🇸TW台湾NW02
   type: vless
-  server: hk-sakura.private.nowhere-backend.xyz
+  server: aws-sg-apccd.domestic.nowhere-backend.xyz
   port: 6128
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
   alterId: 0
@@ -71,63 +71,9 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: ajax.microsoft.com
-- name: JP备用01
+- name: 🇸🇬SG狮城NW01
   type: vless
-  server: jp-zouter.private.nowhere-backend.xyz
-  port: 5226
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
-  udp: true
-  flow: xtls-rprx-vision
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  reality-opts:
-    public-key: SO7FOs2Fz3mmISk01G4seBNUWFPgfutqIqkJn5dX0GE
-    short-id: a5f7966b85165587
-  client-fingerprint: chrome
-  network: tcp
-  servername: download-porter.hoyoverse.com
-- name: JP备用02
-  type: vless
-  server: jp-zouter.private.nowhere-backend.xyz
-  port: 7185
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
-  udp: true
-  flow: xtls-rprx-vision
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  reality-opts:
-    public-key: m0IRiI3EipRwvNHd1dJIm7iCxpz-ny-kaFNdPkTwtBI
-    short-id: 0dbf5cab8ac47793
-  client-fingerprint: chrome
-  network: tcp
-  servername: swdist.apple.com
-- name: SG备用01
-  type: vless
-  server: hk-sakura.private.nowhere-backend.xyz
-  port: 9467
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
-  udp: true
-  flow: xtls-rprx-vision
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  reality-opts:
-    public-key: qtcBUnnONu0zgc3YCB3SBESQJvOUGMaK2jOmCuaiCRQ
-    short-id: 54598d3ec9d7f209
-  client-fingerprint: chrome
-  network: tcp
-  servername: www.cloudflare.com
-- name: SG备用02
-  type: vless
-  server: hk-sakura.private.nowhere-backend.xyz
+  server: aws-sg-apccd.domestic.nowhere-backend.xyz
   port: 8606
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
   alterId: 0
@@ -143,9 +89,81 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: dl.google.com
-- name: US备用01
+- name: 🇸🇬SG狮城NW02
   type: vless
-  server: jp-zouter.private.nowhere-backend.xyz
+  server: aws-sg-apccd.domestic.nowhere-backend.xyz
+  port: 9467
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: qtcBUnnONu0zgc3YCB3SBESQJvOUGMaK2jOmCuaiCRQ
+    short-id: 54598d3ec9d7f209
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.cloudflare.com
+- name: 🇯🇵JP日本NW01
+  type: vless
+  server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
+  port: 7397
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: alA-RnK0ssRMoKgDFmr4JndXCCojboQ-chXF5Xgvy0M
+    short-id: 1b1e8a3dccc86ccd
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.apple.com
+- name: 🇯🇵JP日本NW02
+  type: vless
+  server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
+  port: 7185
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: m0IRiI3EipRwvNHd1dJIm7iCxpz-ny-kaFNdPkTwtBI
+    short-id: 0dbf5cab8ac47793
+  client-fingerprint: chrome
+  network: tcp
+  servername: swdist.apple.com
+- name: 🇺🇸US美国NW01
+  type: vless
+  server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
+  port: 7222
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: -y_sGlu-aD3MBve2LMP6ihYk7U3QUQn3ZUzxGOhu-RU
+    short-id: 1df922e6ef69fd9b
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.microsoft.com
+- name: 🇺🇸US美国NW02
+  type: vless
+  server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
   port: 9559
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
   alterId: 0
@@ -161,21 +179,123 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: gateway.icloud.com
-- name: US备用02
-  type: vless
-  server: jp-zouter.private.nowhere-backend.xyz
-  port: 7587
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
-  udp: true
-  flow: xtls-rprx-vision
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  reality-opts:
-    public-key: eIoCcSuOiE-N7TjMtBADLOoWLh7Fqi67GE-uX1ARhyI
-    short-id: 21e534fa0bd78697
+- alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
-  network: tcp
-  servername: www.apple.com
+  name: 🇭🇰HK香港IF01
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 49556
+  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇭🇰HK香港IF02
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 49556
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇼🇸TW台湾IF01
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 38239
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇼🇸TW台湾IF02
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 39152
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇸🇬SG狮城IF01
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 35531
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇸🇬SG狮城IF02
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 33288
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇯🇵JP日本IF01
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 37098
+  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇯🇵JP日本IF02
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 49816
+  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇺🇸US美国IF01
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 48987
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇺🇸US美国IF02
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 30198
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
