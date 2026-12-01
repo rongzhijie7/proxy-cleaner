@@ -1,452 +1,326 @@
+
 import copy
 import gzip
 import os
+import re
 import shutil
 import subprocess
 import time
 from collections import defaultdict
+from urllib.parse import quote
 
 import requests
 import yaml
 
 
 # ============================================================
-# 基本配置
+# 1. 基本配置
 # ============================================================
 
-GIST_URL = (
-    "https://gist.githubusercontent.com/rongzhijie7/"
-    "76ce5d8efc7e0f92cda3b59a82536532/raw/VIP"
+SOURCE_URL = (
+    "https://gist.githubusercontent.com/"
+    "rongzhijie7/76ce5d8efc7e0f92cda3b59a82536532/raw/VIP"
 )
 
 OUTPUT_FILE = "cleanvip.yaml"
 
-# 测速地址
-TEST_URL = "https://www.baidu.com/"
+# YouTube 连通性测速
+TEST_URL = "https://www.youtube.com/generate_204"
 TEST_TIMEOUT = 5000
 
-# 每个地区最多保留
-MAX_BACKUP_PER_REGION = 2
-MAX_RELAY_PER_REGION = 2
-MAX_PING_PER_REGION = 2
+# Mihomo 测速环境
+MIHOMO_API = "http://127.0.0.1:9090"
+MIHOMO_DIR = ".mihomo_test"
+MIHOMO_BIN = "./mihomo"
+
+# 每个前缀、每个地区保留数量
+MAX_NODES_PER_REGION = 2
 
 
 # ============================================================
-# 允许的地区
+# 2. 地区配置
 # ============================================================
 
 REGIONS = {
-    "香港": "HK",
-    "🇭🇰": "HK",
-
-    "台湾": "TW",
-    "臺灣": "TW",
-    "台灣": "TW",
-    "🇹🇼": "TW",
-
-    "日本": "JP",
-    "🇯🇵": "JP",
-
-    "韩国": "KR",
-    "韓國": "KR",
-    "🇰🇷": "KR",
-
-    "新加坡": "SG",
-    "狮城": "SG",
-    "獅城": "SG",
-    "🇸🇬": "SG",
-
-    "美国": "US",
-    "美國": "US",
-    "🇺🇸": "US",
-
-    "英国": "GB",
-    "英國": "GB",
-    "🇬🇧": "GB",
+    "HK": {
+        "name": "香港",
+        "flag": "🇭🇰",
+        "aliases": ["香港", "Hong Kong", "HongKong", "HK"],
+    },
+    "TW": {
+        "name": "台湾",
+        "flag": "🇼🇸",
+        "aliases": ["台湾", "臺灣", "Taiwan", "TW"],
+    },
+    "SG": {
+        "name": "狮城",
+        "flag": "🇸🇬",
+        "aliases": ["新加坡", "狮城", "獅城", "Singapore", "SG"],
+    },
+    "JP": {
+        "name": "日本",
+        "flag": "🇯🇵",
+        "aliases": ["日本", "Japan", "JP"],
+    },
+    "US": {
+        "name": "美国",
+        "flag": "🇺🇸",
+        "aliases": ["美国", "美國", "United States", "USA", "US"],
+    },
 }
 
-# 最终输出地区顺序
-REGION_ORDER = [
-    "HK",
-    "TW",
-    "JP",
-    "KR",
-    "SG",
-    "US",
-    "GB",
-]
-
-# PING 节点使用中文地区名称
-REGION_NAMES = {
-    "HK": "香港",
-    "TW": "台湾",
-    "JP": "日本",
-    "KR": "韩国",
-    "SG": "新加坡",
-    "US": "美国",
-    "GB": "英国",
-}
+# 需要识别的节点前缀
+PREFIXES = ["NW", "PR", "IF"]
 
 
 # ============================================================
-# 日志
+# 3. HTTP 请求
 # ============================================================
 
-def log(text):
-    print(text, flush=True)
+SESSION = requests.Session()
+
+SESSION.headers.update({
+    "User-Agent": "Mozilla/5.0 CleanVIP-Node-Filter"
+})
 
 
-# ============================================================
-# 获取 VIP Gist
-# ============================================================
-
-def get_vip():
-    log("=" * 60)
-    log("获取 VIP Gist")
-    log("=" * 60)
-
-    response = requests.get(
-        GIST_URL,
-        headers={"User-Agent": "Mozilla/5.0"},
-        timeout=30,
-    )
-
+def http_get(url, **kwargs):
+    response = SESSION.get(url, **kwargs)
     response.raise_for_status()
-
-    log(f"Gist 状态: {response.status_code}")
-    log(f"内容大小: {len(response.text)}")
-
-    return response.text
+    return response
 
 
 # ============================================================
-# 解析节点
+# 4. 地区识别
 # ============================================================
 
-def parse_nodes(content):
-    data = yaml.safe_load(content)
-
-    if not isinstance(data, dict):
-        raise ValueError("Gist YAML 格式错误")
-
-    proxies = data.get("proxies")
-
-    if not isinstance(proxies, list):
-        raise ValueError("Gist 中没有找到 proxies")
-
-    nodes = []
-
-    for proxy in proxies:
-        if not isinstance(proxy, dict):
-            continue
-
-        if not proxy.get("name"):
-            continue
-
-        nodes.append(proxy)
-
-    log(f"原始节点数量: {len(nodes)}")
-
-    return nodes
-
-
-# ============================================================
-# 判断地区
-# ============================================================
-
-def get_region(name):
-    name_lower = str(name).lower()
-
-    # 优先匹配较长的地区关键词，避免短词误匹配
-    keywords = sorted(
-        REGIONS.items(),
-        key=lambda item: len(item[0]),
-        reverse=True,
+def contains_region_code(name, code):
+    """
+    两位地区代码按独立单词识别，
+    避免误匹配其他英文单词。
+    """
+    return bool(
+        re.search(
+            rf"(?<![A-Z0-9]){re.escape(code)}(?![A-Z0-9])",
+            name.upper()
+        )
     )
 
-    for keyword, region in keywords:
-        if keyword.lower() in name_lower:
-            return region
+
+def get_region(node_name):
+    name = str(node_name)
+    lower_name = name.lower()
+
+    for code, info in REGIONS.items():
+        for alias in sorted(
+            info["aliases"],
+            key=len,
+            reverse=True
+        ):
+            if (
+                alias.isascii()
+                and alias.isalpha()
+                and len(alias) <= 2
+            ):
+                if contains_region_code(name, alias):
+                    return code
+
+            elif alias.lower() in lower_name:
+                return code
 
     return None
 
 
 # ============================================================
-# 判断节点类型
-#
-# 实验性 = 专线
-# 高级   = 备用
-# PR     = 中转
-# PING前缀 = 独立PING节点
+# 5. 前缀识别
 # ============================================================
 
-def is_ping_node(name):
+def get_prefix(node_name):
     """
-    只识别名称以 PING 开头的节点。
-    例如：
-        PING香港
-        PING-台湾
-        PING 日本
+    根据原始节点名称识别 NW、PR、IF。
+
+    同时包含多个前缀的节点跳过，
+    防止一个节点被重复归类。
     """
+    name = str(node_name).upper()
 
-    return str(name).strip().upper().startswith("PING")
+    matched = [
+        prefix
+        for prefix in PREFIXES
+        if prefix in name
+    ]
 
+    if len(matched) == 1:
+        return matched[0]
 
-def get_node_type(name):
-    name = str(name)
-    name_lower = name.lower()
-
-    if is_ping_node(name):
-        return "ping"
-
-    # 实验性优先
-    if "实验性" in name:
-        return "dedicated"
-
-    if "高级" in name:
-        return "backup"
-
-    if "pr" in name_lower:
-        return "relay"
+    if len(matched) > 1:
+        print(f"[跳过] 节点包含多个前缀：{node_name}")
 
     return None
 
 
 # ============================================================
-# 分类节点
-#
-# IEPL规则：
-# 实验性 + IEPL → 保留，不测速
-# 高级 + IEPL   → 排除
-# PR + IEPL     → 排除
-#
-# PING节点单独分类，并参与测速。
+# 6. 按地区和前缀筛选
 # ============================================================
 
-def filter_nodes(nodes):
-    dedicated = defaultdict(list)
-    backup = defaultdict(list)
-    relay = defaultdict(list)
-    ping = defaultdict(list)
+def filter_nodes(raw_nodes):
+    candidates = defaultdict(list)
 
-    ignored_region = 0
-    ignored_keyword = 0
-    ignored_iepl = 0
-
-    for node in nodes:
-        name = str(node.get("name", ""))
-
-        region = get_region(name)
-
-        if not region:
-            ignored_region += 1
+    for node in raw_nodes:
+        if not isinstance(node, dict):
             continue
 
-        node_type = get_node_type(name)
+        node_name = node.get("name")
 
-        if not node_type:
-            ignored_keyword += 1
+        if not node_name:
             continue
 
-        # 实验性 IEPL 保留；高级和 PR 的 IEPL 排除。
-        # PING 节点独立处理，仍需实际测速。
-        if "iepl" in name.lower():
-            if node_type in ("backup", "relay"):
-                ignored_iepl += 1
-                continue
+        region = get_region(node_name)
+        prefix = get_prefix(node_name)
 
-        if node_type == "dedicated":
-            dedicated[region].append(node)
-
-        elif node_type == "backup":
-            backup[region].append(node)
-
-        elif node_type == "relay":
-            relay[region].append(node)
-
-        elif node_type == "ping":
-            ping[region].append(node)
-
-    log("")
-    log("=" * 60)
-    log("节点分类")
-    log("=" * 60)
-
-    log(f"实验性节点: {sum(len(v) for v in dedicated.values())}")
-    log(f"高级节点:   {sum(len(v) for v in backup.values())}")
-    log(f"PR节点:     {sum(len(v) for v in relay.values())}")
-    log(f"PING节点:   {sum(len(v) for v in ping.values())}")
-    log(f"地区不匹配: {ignored_region}")
-    log(f"关键词不匹配: {ignored_keyword}")
-    log(f"IEPL排除:   {ignored_iepl}")
-
-    return dedicated, backup, relay, ping
-
-
-# ============================================================
-# 实验性 → 专线
-#
-# 每个地区只保留 1 条
-# 不测速
-# ============================================================
-
-def select_dedicated(dedicated):
-    selected = []
-
-    log("")
-    log("=" * 60)
-    log("实验性 → 专线")
-    log("=" * 60)
-
-    for region in REGION_ORDER:
-        nodes = dedicated.get(region, [])
-
-        if not nodes:
-            log(f"{region}: 无实验性节点")
+        if region is None:
+            print(f"[跳过] 未识别地区：{node_name}")
             continue
 
-        node = copy.deepcopy(nodes[0])
+        if prefix is None:
+            print(f"[跳过] 未识别前缀：{node_name}")
+            continue
 
-        selected.append({
-            "node": node,
-            "region": region,
-        })
+        candidates[(prefix, region)].append(node)
 
-        log(f"{region}: 保留 {node.get('name')}（不测速）")
+    print("\n========== 原始筛选统计 ==========")
 
-    return selected
+    for prefix in PREFIXES:
+        for region, info in REGIONS.items():
+            count = len(candidates[(prefix, region)])
+
+            print(
+                f"{prefix} / {region}{info['name']}: "
+                f"{count} 条"
+            )
+
+    return candidates
 
 
 # ============================================================
-# 获取 Mihomo 最新版本
+# 7. 下载最新 Mihomo
 # ============================================================
 
 def download_mihomo():
-    binary = "./mihomo"
-
-    if os.path.exists(binary):
-        log("发现已有 Mihomo，直接使用")
-        return binary
-
-    log("")
-    log("=" * 60)
-    log("获取最新 Mihomo")
-    log("=" * 60)
-
     api_url = (
         "https://api.github.com/repos/"
         "MetaCubeX/mihomo/releases/latest"
     )
 
-    headers = {"User-Agent": "proxy-cleaner"}
+    print("\n[信息] 正在查询 Mihomo 最新版本")
 
-    response = requests.get(
+    release = http_get(
         api_url,
-        headers=headers,
-        timeout=30,
-    )
-    response.raise_for_status()
-
-    release = response.json()
-    version = release.get("tag_name")
-
-    if not version:
-        raise RuntimeError("无法获取 Mihomo 最新版本")
-
-    log(f"最新版本: {version}")
+        timeout=30
+    ).json()
 
     assets = release.get("assets", [])
-    target = None
 
-    # 优先 Linux amd64 v3
-    for asset in assets:
-        name = asset.get("name", "")
+    candidates = [
+        asset for asset in assets
+        if "linux-amd64-v3" in asset["name"]
+        and asset["name"].endswith(".gz")
+    ]
 
-        if "linux-amd64-v3" in name and name.endswith(".gz"):
-            target = asset
-            break
+    if not candidates:
+        candidates = [
+            asset for asset in assets
+            if "linux-amd64" in asset["name"]
+            and "v3" not in asset["name"]
+            and asset["name"].endswith(".gz")
+        ]
 
-    # 没有 v3 时，使用普通 amd64
-    if not target:
-        for asset in assets:
-            name = asset.get("name", "")
-
-            if "linux-amd64" in name and name.endswith(".gz"):
-                target = asset
-                break
-
-    if not target:
+    if not candidates:
         raise RuntimeError(
-            "最新 Mihomo Release 中没有找到 Linux amd64 gzip 文件"
+            "没有找到适用于 Linux amd64 的 Mihomo 压缩包"
         )
 
-    download_url = target.get("browser_download_url")
-    filename = target.get("name")
+    asset = candidates[0]
 
-    log(f"下载文件: {filename}")
-
-    response = requests.get(
-        download_url,
-        headers=headers,
-        timeout=120,
+    print(
+        f"[信息] Mihomo 版本："
+        f"{release.get('tag_name', 'unknown')}"
     )
-    response.raise_for_status()
 
-    gz_file = "mihomo.gz"
+    print(f"[信息] 下载文件：{asset['name']}")
 
-    with open(gz_file, "wb") as f:
+    response = http_get(
+        asset["browser_download_url"],
+        timeout=120
+    )
+
+    compressed_file = "mihomo.gz"
+
+    with open(compressed_file, "wb") as f:
         f.write(response.content)
 
-    log("解压 Mihomo...")
-
-    with gzip.open(gz_file, "rb") as src:
-        with open(binary, "wb") as dst:
+    with gzip.open(compressed_file, "rb") as src:
+        with open(MIHOMO_BIN, "wb") as dst:
             shutil.copyfileobj(src, dst)
 
-    os.chmod(binary, 0o755)
-    os.remove(gz_file)
+    os.remove(compressed_file)
 
-    log("Mihomo 下载完成")
+    os.chmod(MIHOMO_BIN, 0o755)
 
-    return binary
+    result = subprocess.run(
+        [MIHOMO_BIN, "-v"],
+        capture_output=True,
+        text=True,
+        timeout=15
+    )
+
+    if result.returncode != 0:
+        raise RuntimeError(
+            "Mihomo 二进制文件验证失败："
+            + result.stderr
+        )
+
+    print("[信息] Mihomo 下载并验证成功")
+    print(result.stdout.strip())
 
 
 # ============================================================
-# 启动 Mihomo
+# 8. 启动 Mihomo 测速环境
 # ============================================================
 
-def start_mihomo(binary, nodes):
-    workdir = ".mihomo_test"
+def start_mihomo(test_nodes):
+    if os.path.exists(MIHOMO_DIR):
+        shutil.rmtree(MIHOMO_DIR)
 
-    if os.path.exists(workdir):
-        shutil.rmtree(workdir)
+    os.makedirs(MIHOMO_DIR)
 
-    os.makedirs(workdir)
+    proxies = []
 
-    config_file = os.path.join(workdir, "config.yaml")
+    for index, item in enumerate(test_nodes, start=1):
+        proxy = copy.deepcopy(item["node"])
 
-    proxies = [
-        copy.deepcopy(node)
-        for node in nodes
-    ]
+        # 临时唯一名称，避免原始名称重复
+        proxy["name"] = f"VIP_TEST_{index:04d}"
 
-    proxy_names = [
-        str(proxy["name"])
-        for proxy in proxies
-    ]
+        item["test_name"] = proxy["name"]
+
+        proxies.append(proxy)
 
     config = {
         "mixed-port": 7890,
         "allow-lan": False,
         "mode": "rule",
-        "log-level": "error",
+        "log-level": "warning",
         "external-controller": "127.0.0.1:9090",
         "proxies": proxies,
         "proxy-groups": [
             {
                 "name": "TEST",
                 "type": "select",
-                "proxies": proxy_names,
+                "proxies": [
+                    proxy["name"]
+                    for proxy in proxies
+                ],
             }
         ],
         "rules": [
@@ -454,98 +328,98 @@ def start_mihomo(binary, nodes):
         ],
     }
 
-    with open(config_file, "w", encoding="utf-8") as f:
+    config_file = os.path.join(
+        MIHOMO_DIR,
+        "config.yaml"
+    )
+
+    with open(
+        config_file,
+        "w",
+        encoding="utf-8"
+    ) as f:
         yaml.safe_dump(
             config,
             f,
             allow_unicode=True,
-            sort_keys=False,
+            sort_keys=False
         )
 
-    log("启动 Mihomo...")
+    log_file = open(
+        os.path.join(MIHOMO_DIR, "mihomo.log"),
+        "w",
+        encoding="utf-8"
+    )
 
     process = subprocess.Popen(
         [
-            binary,
+            os.path.abspath(MIHOMO_BIN),
             "-d",
-            workdir,
+            os.path.abspath(MIHOMO_DIR),
             "-f",
-            config_file,
+            os.path.abspath(config_file),
         ],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-        text=True,
+        stdout=log_file,
+        stderr=subprocess.STDOUT
     )
 
     for _ in range(30):
         if process.poll() is not None:
-            stderr = process.stderr.read()
+            log_file.close()
 
-            log("Mihomo 启动失败:")
-            log(stderr[-3000:])
+            with open(
+                os.path.join(MIHOMO_DIR, "mihomo.log"),
+                encoding="utf-8"
+            ) as f:
+                error_log = f.read()
 
-            raise RuntimeError("Mihomo 启动失败")
+            raise RuntimeError(
+                "Mihomo 启动失败：\n" + error_log[-4000:]
+            )
 
         try:
             response = requests.get(
-                "http://127.0.0.1:9090",
-                timeout=2,
+                MIHOMO_API,
+                timeout=2
             )
 
             if response.status_code == 200:
-                log("Mihomo 已启动")
-                return process
+                print("[信息] Mihomo 测速环境启动成功")
+                return process, log_file
 
-        except Exception:
+        except requests.RequestException:
             pass
 
         time.sleep(1)
 
     process.terminate()
+    log_file.close()
 
-    raise RuntimeError("Mihomo 启动超时")
-
-
-# ============================================================
-# 停止 Mihomo
-# ============================================================
-
-def stop_mihomo(process):
-    if not process:
-        return
-
-    try:
-        process.terminate()
-        process.wait(timeout=5)
-
-    except Exception:
-        try:
-            process.kill()
-        except Exception:
-            pass
+    raise RuntimeError(
+        "等待 Mihomo 控制接口启动超时"
+    )
 
 
 # ============================================================
-# 测试单个节点
+# 9. 单节点测速
 # ============================================================
 
-def test_node(name):
-    encoded_name = requests.utils.quote(name, safe="")
+def test_node(node_name):
+    encoded_name = quote(
+        node_name,
+        safe=""
+    )
 
     url = (
-        "http://127.0.0.1:9090/proxies/"
-        + encoded_name
-        + "/delay"
+        f"{MIHOMO_API}/proxies/{encoded_name}/delay"
+        f"?url={quote(TEST_URL, safe='')}"
+        f"&timeout={TEST_TIMEOUT}"
     )
 
     try:
         response = requests.get(
             url,
-            params={
-                "url": TEST_URL,
-                "timeout": TEST_TIMEOUT,
-            },
-            timeout=10,
+            timeout=12
         )
 
         if response.status_code != 200:
@@ -554,411 +428,333 @@ def test_node(name):
         data = response.json()
         delay = data.get("delay")
 
-        if delay is None:
-            return None
+        if isinstance(delay, (int, float)) and delay > 0:
+            return int(delay)
 
-        delay = int(delay)
+    except (
+        requests.RequestException,
+        ValueError,
+        TypeError
+    ):
+        pass
 
-        if delay <= 0:
-            return None
-
-        return delay
-
-    except Exception:
-        return None
+    return None
 
 
 # ============================================================
-# 测速高级 + PR + PING
-#
-# 只将测速成功的节点放入 passed
-# PING节点和其他节点使用相同测速机制
+# 10. 批量测速
 # ============================================================
 
-def test_nodes(backup, relay, ping):
-    candidates = []
+def test_nodes(candidates):
+    test_list = []
 
-    # 高级备用节点
-    for region, nodes in backup.items():
-        for node in nodes:
-            candidates.append({
-                "node": copy.deepcopy(node),
-                "region": region,
-                "type": "backup",
-            })
+    for prefix in PREFIXES:
+        for region in REGIONS:
+            for node in candidates[(prefix, region)]:
+                test_list.append({
+                    "node": node,
+                    "prefix": prefix,
+                    "region": region,
+                    "delay": None,
+                    "test_name": None,
+                })
 
-    # PR中转节点
-    for region, nodes in relay.items():
-        for node in nodes:
-            candidates.append({
-                "node": copy.deepcopy(node),
-                "region": region,
-                "type": "relay",
-            })
-
-    # PING节点
-    for region, nodes in ping.items():
-        for node in nodes:
-            candidates.append({
-                "node": copy.deepcopy(node),
-                "region": region,
-                "type": "ping",
-            })
-
-    if not candidates:
-        log("")
-        log("没有需要测速的高级、PR或PING节点")
+    if not test_list:
+        print("\n[警告] 没有符合条件的节点")
         return []
 
-    log("")
-    log("=" * 60)
-    log("开始测试高级 + PR + PING")
-    log("=" * 60)
+    print(
+        f"\n[信息] 共准备测速 "
+        f"{len(test_list)} 条节点"
+    )
 
-    test_proxy_nodes = []
+    download_mihomo()
 
-    for index, item in enumerate(candidates, start=1):
-        original_name = item["node"]["name"]
-        test_name = f"__VIP_TEST_{index:04d}__"
-
-        item["original_name"] = original_name
-        item["test_name"] = test_name
-
-        # 使用临时唯一名称，避免原始名称重复影响测试
-        item["node"]["name"] = test_name
-        test_proxy_nodes.append(item["node"])
-
-    binary = download_mihomo()
     process = None
-    passed = []
+    log_file = None
 
     try:
-        process = start_mihomo(binary, test_proxy_nodes)
+        process, log_file = start_mihomo(test_list)
 
-        for index, item in enumerate(candidates, start=1):
-            region = item["region"]
-            node_type = item["type"]
-            original_name = item["original_name"]
+        for index, item in enumerate(test_list, start=1):
+            original_name = item["node"]["name"]
             test_name = item["test_name"]
 
             delay = test_node(test_name)
 
-            type_text = {
-                "backup": "备用",
-                "relay": "中转",
-                "ping": "PING",
-            }.get(node_type, node_type)
+            item["delay"] = delay
 
             if delay is not None:
-                item["delay"] = delay
-                passed.append(item)
-
-                log(
-                    f"[通过] {index:02d} "
-                    f"{region} {type_text} "
-                    f"{original_name} {delay}ms"
+                print(
+                    f"[成功] {index}/{len(test_list)} "
+                    f"{original_name} "
+                    f"{delay} ms"
                 )
-
             else:
-                log(
-                    f"[失败] {index:02d} "
-                    f"{region} {type_text} "
+                print(
+                    f"[失败] {index}/{len(test_list)} "
                     f"{original_name}"
                 )
 
     finally:
-        stop_mihomo(process)
+        if process is not None:
+            process.terminate()
 
-    return passed
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+
+        if log_file is not None:
+            log_file.close()
+
+    return test_list
 
 
 # ============================================================
-# 高级 → 备用
-# 每区保留测速成功且延迟最低的 2 条
+# 11. 每组保留延迟最低的两条
 # ============================================================
 
-def select_backups(passed):
-    grouped = defaultdict(list)
+def select_nodes(tested_nodes):
+    selected = defaultdict(list)
 
-    for item in passed:
-        if item["type"] == "backup":
-            grouped[item["region"]].append(item)
+    for item in tested_nodes:
+        if item["delay"] is None:
+            continue
 
-    selected = []
+        key = (
+            item["prefix"],
+            item["region"]
+        )
 
-    log("")
-    log("=" * 60)
-    log("高级 → 备用")
-    log("=" * 60)
+        selected[key].append(item)
 
-    for region in REGION_ORDER:
-        nodes = grouped.get(region, [])
-        nodes.sort(key=lambda item: item["delay"])
-        nodes = nodes[:MAX_BACKUP_PER_REGION]
+    result = []
 
-        selected.extend(nodes)
+    print("\n========== 最终节点筛选 ==========")
 
-        if nodes:
-            log(f"{region}: 保留 {len(nodes)} 条")
+    for prefix in PREFIXES:
+        for region, info in REGIONS.items():
+            key = (prefix, region)
 
-            for item in nodes:
-                log(
-                    f"  {item['original_name']} "
-                    f"{item['delay']}ms"
+            nodes = selected[key]
+
+            nodes.sort(
+                key=lambda item: item["delay"]
+            )
+
+            nodes = nodes[:MAX_NODES_PER_REGION]
+
+            print(
+                f"\n{prefix} / {region}{info['name']}"
+            )
+
+            if not nodes:
+                print("  无测速成功节点")
+                continue
+
+            for index, item in enumerate(
+                nodes,
+                start=1
+            ):
+                print(
+                    f"  {index}. "
+                    f"{item['node']['name']} "
+                    f"{item['delay']} ms"
                 )
-        else:
-            log(f"{region}: 没有可用备用节点")
 
-    return selected
+                result.append(item)
 
-
-# ============================================================
-# PR → 中转
-# 每区保留测速成功且延迟最低的 2 条
-# ============================================================
-
-def select_relays(passed):
-    grouped = defaultdict(list)
-
-    for item in passed:
-        if item["type"] == "relay":
-            grouped[item["region"]].append(item)
-
-    selected = []
-
-    log("")
-    log("=" * 60)
-    log("PR → 中转")
-    log("=" * 60)
-
-    for region in REGION_ORDER:
-        nodes = grouped.get(region, [])
-        nodes.sort(key=lambda item: item["delay"])
-        nodes = nodes[:MAX_RELAY_PER_REGION]
-
-        selected.extend(nodes)
-
-        if nodes:
-            log(f"{region}: 保留 {len(nodes)} 条")
-
-            for item in nodes:
-                log(
-                    f"  {item['original_name']} "
-                    f"{item['delay']}ms"
-                )
-        else:
-            log(f"{region}: 没有可用中转节点")
-
-    return selected
+    return result
 
 
 # ============================================================
-# PING → 中文地区中转
-#
-# 每个地区最多保留测速成功且延迟最低的 2 条
-# 地区顺序：香港、台湾、日本、韩国、新加坡、美国、英国
+# 12. 最终节点命名
 # ============================================================
 
-def select_pings(passed):
-    grouped = defaultdict(list)
+def rename_nodes(selected_nodes):
+    """
+    最终命名格式：
 
-    # passed 已经是测速成功的节点
-    for item in passed:
-        if item["type"] == "ping":
-            grouped[item["region"]].append(item)
+    国旗 + 地区代码 + 地区名称 + 前缀 + 两位序号
 
-    selected = []
+    🇭🇰HK香港NW01
+    🇭🇰HK香港NW02
+    🇼🇸TW台湾NW01
+    🇸🇬SG狮城PR01
+    🇯🇵JP日本IF01
+    🇺🇸US美国IF01
 
-    log("")
-    log("=" * 60)
-    log("PING → 中文地区中转（每区最多 2 条）")
-    log("=" * 60)
+    每个前缀、每个地区独立编号。
+    """
 
-    for region in REGION_ORDER:
-        nodes = grouped.get(region, [])
+    result = []
 
-        # 先按测速延迟升序排序，再截取每区前两条
-        nodes.sort(key=lambda item: item["delay"])
-        nodes = nodes[:MAX_PING_PER_REGION]
+    counters = defaultdict(int)
 
-        selected.extend(nodes)
-
-        if nodes:
-            log(f"{REGION_NAMES[region]}: 保留 {len(nodes)} 条")
-
-            for item in nodes:
-                log(
-                    f"  {item['original_name']} "
-                    f"{item['delay']}ms"
-                )
-        else:
-            log(f"{REGION_NAMES[region]}: 无可用 PING 节点")
-
-    log(f"PING 最终保留: {len(selected)} 条")
-
-    return selected
-
-
-# ============================================================
-# 最终重命名
-#
-# 专线：HK专线01
-# 备用：HK备用01
-# PR： HK中转01
-# PING：香港中转01
-# ============================================================
-
-def rename_nodes(dedicated, backups, relays, pings):
-    final_nodes = []
-
-    # 专线
-    dedicated_count = defaultdict(int)
-
-    for item in dedicated:
+    for item in selected_nodes:
+        prefix = item["prefix"]
         region = item["region"]
-        dedicated_count[region] += 1
+
+        counters[(prefix, region)] += 1
+
+        number = counters[(prefix, region)]
+
+        info = REGIONS[region]
+
+        final_name = (
+            f"{info['flag']}"
+            f"{region}"
+            f"{info['name']}"
+            f"{prefix}"
+            f"{number:02d}"
+        )
 
         node = copy.deepcopy(item["node"])
-        node["name"] = (
-            f"{region}专线"
-            f"{dedicated_count[region]:02d}"
+        node["name"] = final_name
+
+        result.append(node)
+
+    names = [
+        node["name"]
+        for node in result
+    ]
+
+    if len(names) != len(set(names)):
+        raise RuntimeError(
+            "最终节点名称发生重复，停止生成配置"
         )
 
-        final_nodes.append(node)
-
-    # 备用
-    backup_count = defaultdict(int)
-
-    for item in backups:
-        region = item["region"]
-        backup_count[region] += 1
-
-        node = copy.deepcopy(item["node"])
-        node["name"] = (
-            f"{region}备用"
-            f"{backup_count[region]:02d}"
-        )
-
-        final_nodes.append(node)
-
-    # PR中转
-    relay_count = defaultdict(int)
-
-    for item in relays:
-        region = item["region"]
-        relay_count[region] += 1
-
-        node = copy.deepcopy(item["node"])
-        node["name"] = (
-            f"{region}中转"
-            f"{relay_count[region]:02d}"
-        )
-
-        final_nodes.append(node)
-
-    # PING中转：使用中文地区名，每个地区独立从01编号
-    ping_count = defaultdict(int)
-
-    for item in pings:
-        region = item["region"]
-        ping_count[region] += 1
-
-        node = copy.deepcopy(item["node"])
-        node["name"] = (
-            f"{REGION_NAMES[region]}中转"
-            f"{ping_count[region]:02d}"
-        )
-
-        final_nodes.append(node)
-
-    # 检查最终名称是否重复
-    names = [str(node.get("name", "")) for node in final_nodes]
-    seen = set()
-    duplicates = set()
-
-    for name in names:
-        if name in seen:
-            duplicates.add(name)
-        seen.add(name)
-
-    if duplicates:
-        raise ValueError(
-            "最终节点名称重复: "
-            + ", ".join(sorted(duplicates))
-        )
-
-    return final_nodes
+    return result
 
 
 # ============================================================
-# 保存 cleanvip.yaml
+# 13. 保存输出
 # ============================================================
 
 def save_output(nodes):
-    data = {
+    """
+    没有有效节点时，不覆盖旧文件。
+    """
+    if not nodes:
+        raise RuntimeError(
+            "最终没有可用节点，保留原有输出文件"
+        )
+
+    output = {
         "proxies": nodes
     }
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+    temp_file = OUTPUT_FILE + ".tmp"
+
+    with open(
+        temp_file,
+        "w",
+        encoding="utf-8"
+    ) as f:
         yaml.safe_dump(
-            data,
+            output,
             f,
             allow_unicode=True,
-            sort_keys=False,
+            sort_keys=False
         )
 
-    log("")
-    log("=" * 60)
-    log("生成完成")
-    log("=" * 60)
-    log(f"最终节点数量: {len(nodes)}")
-    log(f"输出文件: {OUTPUT_FILE}")
+    os.replace(
+        temp_file,
+        OUTPUT_FILE
+    )
+
+    print(
+        f"\n[成功] 已生成 {OUTPUT_FILE}"
+    )
+
+    print(
+        f"[成功] 最终保留 {len(nodes)} 条节点"
+    )
 
 
 # ============================================================
-# 主程序
+# 14. 主程序
 # ============================================================
 
 def main():
-    # 1. 获取 VIP Gist
-    content = get_vip()
+    print("====================================")
+    print("       CleanVIP 节点筛选程序")
+    print("====================================")
 
-    # 2. 解析节点
-    nodes = parse_nodes(content)
+    print(f"[信息] 节点源：{SOURCE_URL}")
+    print(f"[信息] 测速地址：{TEST_URL}")
 
-    # 3. 分类
-    dedicated, backup, relay, ping = filter_nodes(nodes)
+    # 第一步：下载节点源
+    print("\n[步骤 1] 下载节点源")
 
-    # 4. 实验性 → 专线，不测速
-    selected_dedicated = select_dedicated(dedicated)
-
-    # 5. 高级 + PR + PING → 测速
-    passed = test_nodes(
-        backup,
-        relay,
-        ping,
+    response = http_get(
+        SOURCE_URL,
+        timeout=60
     )
 
-    # 6. 高级 → 备用，每区最多2条
-    selected_backups = select_backups(passed)
-
-    # 7. PR → 中转，每区最多2条
-    selected_relays = select_relays(passed)
-
-    # 8. PING → 中文地区中转，每区最多2条
-    selected_pings = select_pings(passed)
-
-    # 9. 统一重命名
-    final_nodes = rename_nodes(
-        selected_dedicated,
-        selected_backups,
-        selected_relays,
-        selected_pings,
+    raw_data = yaml.safe_load(
+        response.text
     )
 
-    # 10. 输出
+    if not isinstance(raw_data, dict):
+        raise RuntimeError(
+            "节点源 YAML 格式不正确"
+        )
+
+    raw_nodes = raw_data.get("proxies", [])
+
+    if not isinstance(raw_nodes, list):
+        raise RuntimeError(
+            "节点源中没有有效的 proxies 列表"
+        )
+
+    if not raw_nodes:
+        raise RuntimeError(
+            "节点源没有任何节点，停止运行"
+        )
+
+    print(
+        f"[信息] 原始节点数量：{len(raw_nodes)}"
+    )
+
+    # 第二步：按地区和前缀筛选
+    print("\n[步骤 2] 按地区和前缀筛选")
+
+    candidates = filter_nodes(raw_nodes)
+
+    # 第三步：YouTube 测速
+    print("\n[步骤 3] YouTube 连通性测速")
+
+    tested_nodes = test_nodes(candidates)
+
+    # 第四步：每组保留最快两条
+    print("\n[步骤 4] 每组保留最快两条")
+
+    selected_nodes = select_nodes(tested_nodes)
+
+    # 第五步：重新命名
+    print("\n[步骤 5] 重新命名节点")
+
+    final_nodes = rename_nodes(selected_nodes)
+
+    # 第六步：生成配置
+    print("\n[步骤 6] 生成配置")
+
     save_output(final_nodes)
+
+    print("\n====================================")
+    print("             处理完成")
+    print("====================================")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+
+    except Exception as error:
+        print(
+            f"\n[错误] 程序运行失败：{error}"
+        )
+        raise
