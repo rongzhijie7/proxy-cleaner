@@ -608,8 +608,8 @@ proxies:
   servername: osxapps.itunes.apple.com
 - name: 日本-6
   type: vless
-  server: 35.221.95.252
-  port: 8443
+  server: jp03.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
+  port: 443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
   udp: true
   tls: true
@@ -623,7 +623,7 @@ proxies:
   servername: download-porter.hoyoverse.com
 - name: 日本-7
   type: vless
-  server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
+  server: 35.221.95.252
   port: 8443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
   udp: true
@@ -631,11 +631,14 @@ proxies:
   skip-cert-verify: false
   flow: xtls-rprx-vision
   client-fingerprint: safari
+  reality-opts:
+    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
+    short-id: 94d3f4df
   network: tcp
-  servername: cdn-jp01.download.pikoport.com
+  servername: download-porter.hoyoverse.com
 - name: 日本-8
   type: vless
-  server: 18.181.226.22
+  server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
   port: 8443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
   udp: true
@@ -647,6 +650,18 @@ proxies:
   servername: cdn-jp01.download.pikoport.com
 - name: 日本-9
   type: vless
+  server: 18.181.226.22
+  port: 8443
+  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  network: tcp
+  servername: cdn-jp01.download.pikoport.com
+- name: 日本-10
+  type: vless
   server: 35.221.95.252
   port: 18443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
@@ -657,7 +672,7 @@ proxies:
   client-fingerprint: safari
   network: tcp
   servername: cdn-jp01.download.pikoport.com
-- name: 日本-10
+- name: 日本-11
   type: vless
   server: jp02.cbd12403-7946-4bbc-8127-2d9e5f1d50bc.genshinimpact.cyou
   port: 8443
@@ -669,7 +684,7 @@ proxies:
   client-fingerprint: ios
   network: tcp
   servername: cdn-jp02.download.pikoport.com
-- name: 日本-11
+- name: 日本-12
   type: vless
   server: 54.150.225.103
   port: 8443
@@ -681,7 +696,7 @@ proxies:
   client-fingerprint: ios
   network: tcp
   servername: cdn-jp02.download.pikoport.com
-- name: 日本-12
+- name: 日本-13
   type: vless
   server: 35.221.95.252
   port: 28443
@@ -693,7 +708,7 @@ proxies:
   client-fingerprint: ios
   network: tcp
   servername: cdn-jp02.download.pikoport.com
-- name: 日本-13
+- name: 日本-14
   type: vless
   server: 35.221.95.252
   port: 443
@@ -708,7 +723,7 @@ proxies:
     short-id: 645c7fc6
   network: tcp
   servername: www.vjw.digital.go.jp
-- name: 日本-14
+- name: 日本-15
   type: vless
   server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
   port: 7397
@@ -726,7 +741,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: www.apple.com
-- name: 日本-15
+- name: 日本-16
   type: vless
   server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
   port: 7185
@@ -744,7 +759,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: swdist.apple.com
-- name: 日本-16
+- name: 日本-17
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -762,7 +777,7 @@ proxies:
     headers:
       Host: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
   servername: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
-- name: 日本-17
+- name: 日本-18
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -780,7 +795,7 @@ proxies:
     headers:
       Host: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
   servername: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
-- name: 日本-18
+- name: 日本-19
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -798,7 +813,7 @@ proxies:
     headers:
       Host: 89b00tcnpxh2cos6.fyzwbnxfyce1rpgi.xyz
   servername: 89b00tcnpxh2cos6.fyzwbnxfyce1rpgi.xyz
-- name: 日本-19
+- name: 日本-20
   type: vless
   server: cfyes.7770006.xyz
   port: 443
@@ -813,7 +828,7 @@ proxies:
     headers:
       Host: jp1-lx.7770006.xyz
   servername: jp1-lx.7770006.xyz
-- name: 日本-20
+- name: 日本-21
   type: vless
   server: cfyes.7770006.xyz
   port: 443
@@ -828,7 +843,7 @@ proxies:
     headers:
       Host: jp2-lx.7770006.xyz
   servername: jp2-lx.7770006.xyz
-- name: 日本-21
+- name: 日本-22
   type: vless
   server: cfyes.7770006.xyz
   port: 443
@@ -843,7 +858,7 @@ proxies:
     headers:
       Host: jp3-lx.7770006.xyz
   servername: jp3-lx.7770006.xyz
-- name: 日本-22
+- name: 日本-23
   type: vless
   server: aws-link13.lxyun.xyz
   port: 443
@@ -858,7 +873,7 @@ proxies:
     short-id: 131baaed
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-23
+- name: 日本-24
   type: vless
   server: aws-link14.lxyun.xyz
   port: 443
@@ -873,7 +888,7 @@ proxies:
     short-id: 93d482c0
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-24
+- name: 日本-25
   type: vless
   server: aws-link19.lxyun.xyz
   port: 443
@@ -888,7 +903,7 @@ proxies:
     short-id: '44099498'
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-25
+- name: 日本-26
   type: vless
   server: aws-link20.lxyun.xyz
   port: 443
@@ -903,7 +918,7 @@ proxies:
     short-id: 6314e825
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-26
+- name: 日本-27
   type: vless
   server: aws-link23.lxyun.xyz
   port: 443
@@ -918,7 +933,7 @@ proxies:
     short-id: ba826a54
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-27
+- name: 日本-28
   server: aws-linkhy15.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -929,7 +944,7 @@ proxies:
   type: hysteria2
   password: 9f966f65-85af-4aec-b63c-a8ea635579e6
   fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
-- name: 日本-28
+- name: 日本-29
   server: aws-linkhy16.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -940,7 +955,7 @@ proxies:
   type: hysteria2
   password: 9f966f65-85af-4aec-b63c-a8ea635579e6
   fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
-- name: 日本-29
+- name: 日本-30
   server: aws-linkhy17.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -951,7 +966,7 @@ proxies:
   type: hysteria2
   password: 9f966f65-85af-4aec-b63c-a8ea635579e6
   fingerprint: a52eee8669d92360a913a3fc101157e2bdc182947a377831abbccc31928decce
-- name: 日本-30
+- name: 日本-31
   server: aws-linkhy18.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -1360,32 +1375,6 @@ proxies:
     headers:
       Host: atkkd3quet5923pf.fyzwbnxfyce1rpgi.xyz
   servername: atkkd3quet5923pf.fyzwbnxfyce1rpgi.xyz
-- name: 美国-26
-  type: vless
-  server: cfyes.777078.xyz
-  port: 443
-  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
-  udp: true
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /liangxin/us
-    headers:
-      Host: lx-us5.777096.xyz
-  servername: lx-us5.777096.xyz
-- name: 美国-27
-  server: 203.10.97.121
-  port: 60000
-  ports: 60000-65530
-  mport: 60000-65530
-  udp: true
-  skip-cert-verify: true
-  sni: www.apple.com
-  type: hysteria2
-  password: 9f966f65-85af-4aec-b63c-a8ea635579e6
-  fingerprint: 7883472b634b93a7ec09a020fdbd4b1ac7b0accc7569028dfaeb54c6384677c1
 - name: 英国-1
   type: vless
   server: cfyes.777078.xyz
