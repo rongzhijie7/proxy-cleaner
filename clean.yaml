@@ -1273,6 +1273,24 @@ proxies:
 - name: 美国-21
   type: vless
   server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
+  port: 7222
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: -y_sGlu-aD3MBve2LMP6ihYk7U3QUQn3ZUzxGOhu-RU
+    short-id: 1df922e6ef69fd9b
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.microsoft.com
+- name: 美国-22
+  type: vless
+  server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
   port: 9559
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
   alterId: 0
@@ -1288,7 +1306,25 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: gateway.icloud.com
-- name: 美国-22
+- name: 美国-23
+  type: vless
+  server: cf.yfjc.sbs
+  port: 443
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /upload
+    headers:
+      Host: 94o3b2nhopr2w66t.fyzwbnxfyce1rpgi.xyz
+  servername: 94o3b2nhopr2w66t.fyzwbnxfyce1rpgi.xyz
+- name: 美国-24
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -1306,7 +1342,7 @@ proxies:
     headers:
       Host: 20i6gctaf29dwbsv.fyzwbnxfyce1rpgi.xyz
   servername: 20i6gctaf29dwbsv.fyzwbnxfyce1rpgi.xyz
-- name: 美国-23
+- name: 美国-25
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -1324,7 +1360,7 @@ proxies:
     headers:
       Host: atkkd3quet5923pf.fyzwbnxfyce1rpgi.xyz
   servername: atkkd3quet5923pf.fyzwbnxfyce1rpgi.xyz
-- name: 美国-24
+- name: 美国-26
   type: vless
   server: cfyes.777078.xyz
   port: 443
@@ -1339,7 +1375,7 @@ proxies:
     headers:
       Host: lx-us5.777096.xyz
   servername: lx-us5.777096.xyz
-- name: 美国-25
+- name: 美国-27
   server: 203.10.97.121
   port: 60000
   ports: 60000-65530
