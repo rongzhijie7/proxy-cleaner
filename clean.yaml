@@ -209,16 +209,6 @@ proxies:
   obfs: salamander
   obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 台湾-2
-  server: tw-01.xn--9kqp42aims.top
-  port: 65502
-  udp: true
-  skip-cert-verify: false
-  sni: tw-01.xn--9kqp42aims.top
-  type: hysteria2
-  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
-  obfs: salamander
-  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
-- name: 台湾-3
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -236,7 +226,7 @@ proxies:
     headers:
       Host: j4zm031guqoy7mw8.fyzwbnxfyce1rpgi.xyz
   servername: j4zm031guqoy7mw8.fyzwbnxfyce1rpgi.xyz
-- name: 台湾-4
+- name: 台湾-3
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -254,7 +244,7 @@ proxies:
     headers:
       Host: qc6svd05p01r1rti.fyzwbnxfyce1rpgi.xyz
   servername: qc6svd05p01r1rti.fyzwbnxfyce1rpgi.xyz
-- name: 台湾-5
+- name: 台湾-4
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -272,7 +262,7 @@ proxies:
     headers:
       Host: kmkt7hrfr318bh8y.fyzwbnxfyce1rpgi.xyz
   servername: kmkt7hrfr318bh8y.fyzwbnxfyce1rpgi.xyz
-- name: 台湾-6
+- name: 台湾-5
   type: vless
   server: aws-link28.lxyun.xyz
   port: 443
@@ -287,7 +277,7 @@ proxies:
     short-id: 0b03cf9a
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 台湾-7
+- name: 台湾-6
   type: vless
   server: aws-link62.lxyun.xyz
   port: 443
