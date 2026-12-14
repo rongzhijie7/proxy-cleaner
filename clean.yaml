@@ -194,6 +194,36 @@ proxies:
     headers:
       Host: kmkt7hrfr318bh8y.fyzwbnxfyce1rpgi.xyz
   servername: kmkt7hrfr318bh8y.fyzwbnxfyce1rpgi.xyz
+- name: 台湾-4
+  type: vless
+  server: aws-link28.lxyun.xyz
+  port: 443
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: I0KCN29MUCJ9CnUptlwBK4Nr-NZZUNh0bQj5aXxKrDY
+    short-id: 0b03cf9a
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 台湾-5
+  type: vless
+  server: aws-link62.lxyun.xyz
+  port: 443
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: BbGC1BZ5U8aNMklg5wKBTwgPdLSWZjBYb1KL3HWsCA0
+    short-id: e5e319f4
+  network: tcp
+  servername: download-porter.hoyoverse.com
 - name: 新加坡-1
   type: vless
   server: cf.yfjc.sbs
@@ -323,46 +353,52 @@ proxies:
     short-id: c7487aeb
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-1
+- name: 新加坡-9
   type: vless
-  server: jp03.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
+  server: cfyes.7770008.xyz
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
   udp: true
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: safari
-  reality-opts:
-    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
-    short-id: 94d3f4df
-  network: tcp
-  servername: download-porter.hoyoverse.com
-- name: 日本-2
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/sg1
+    headers:
+      Host: lx-sg1.7770006.xyz
+  servername: lx-sg1.7770006.xyz
+- name: 新加坡-10
   type: vless
-  server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
-  port: 8443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: cfyes.7770008.xyz
+  port: 443
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
   udp: true
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: safari
-  network: tcp
-  servername: cdn-jp01.download.pikoport.com
-- name: 日本-3
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/sg1
+    headers:
+      Host: lx-sg1.7770006.xyz
+  servername: lx-sg1.7770006.xyz
+- name: 新加坡-11
   type: vless
-  server: jp02.cbd12403-7946-4bbc-8127-2d9e5f1d50bc.genshinimpact.cyou
-  port: 8443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: cfyes.7770008.xyz
+  port: 443
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
   udp: true
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: ios
-  network: tcp
-  servername: cdn-jp02.download.pikoport.com
-- name: 日本-4
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/sg1
+    headers:
+      Host: lx-sg1.7770006.xyz
+  servername: lx-sg1.7770006.xyz
+- name: 日本-1
   type: vless
   server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
   port: 7397
@@ -380,7 +416,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: www.apple.com
-- name: 日本-5
+- name: 日本-2
   type: vless
   server: cdn-jp-hr5k.domestic.nowhere-backend.xyz
   port: 7185
@@ -398,7 +434,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: swdist.apple.com
-- name: 日本-6
+- name: 日本-3
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -416,7 +452,7 @@ proxies:
     headers:
       Host: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
   servername: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
-- name: 日本-7
+- name: 日本-4
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -434,7 +470,7 @@ proxies:
     headers:
       Host: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
   servername: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
-- name: 日本-8
+- name: 日本-5
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -452,6 +488,51 @@ proxies:
     headers:
       Host: 89b00tcnpxh2cos6.fyzwbnxfyce1rpgi.xyz
   servername: 89b00tcnpxh2cos6.fyzwbnxfyce1rpgi.xyz
+- name: 日本-6
+  type: vless
+  server: cfyes.7770006.xyz
+  port: 443
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /liangxin/data/jp
+    headers:
+      Host: jp1-lx.7770006.xyz
+  servername: jp1-lx.7770006.xyz
+- name: 日本-7
+  type: vless
+  server: cfyes.7770006.xyz
+  port: 443
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /liangxin/data
+    headers:
+      Host: jp2-lx.7770006.xyz
+  servername: jp2-lx.7770006.xyz
+- name: 日本-8
+  type: vless
+  server: cfyes.7770006.xyz
+  port: 443
+  uuid: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/dash/jp
+    headers:
+      Host: jp3-lx.7770006.xyz
+  servername: jp3-lx.7770006.xyz
 - name: 日本-9
   type: vless
   server: aws-link13.lxyun.xyz
@@ -527,6 +608,50 @@ proxies:
     short-id: ba826a54
   network: tcp
   servername: download-porter.hoyoverse.com
+- name: 日本-14
+  server: aws-linkhy15.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp.biliimg.com
+  type: hysteria2
+  password: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
+- name: 日本-15
+  server: aws-linkhy16.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp2.biliimg.com
+  type: hysteria2
+  password: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
+- name: 日本-16
+  server: aws-linkhy17.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp3.biliimg.com
+  type: hysteria2
+  password: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  fingerprint: a52eee8669d92360a913a3fc101157e2bdc182947a377831abbccc31928decce
+- name: 日本-17
+  server: aws-linkhy18.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp4.biliimg.com
+  type: hysteria2
+  password: 9f966f65-85af-4aec-b63c-a8ea635579e6
+  fingerprint: a52eee8669d92360a913a3fc101157e2bdc182947a377831abbccc31928decce
 - name: 美国-1
   type: vless
   server: us01.d168f27a-5efc-4699-891d-eda6ea40be1d.genshinimpact.cyou
