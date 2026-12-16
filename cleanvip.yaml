@@ -8,7 +8,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /04b4499a-71aa-5388-9d19-31a6ba6a4952
+    path: /5b6ab72b-87a8-44b1-874e-a8bf705dd628
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -21,7 +21,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /3d2053af-b101-5710-8078-38128106081b
+    path: /92a905c1-7be4-458e-9d9c-04e72c20e2d5
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -60,7 +60,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /dde9ab61-3234-41f8-99c4-0d5e127de70e
+    path: /4974fc04-f192-44fd-bf9f-5228e2d36dab
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -73,7 +73,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /4974fc04-f192-44fd-bf9f-5228e2d36dab
+    path: /b17d3a59-0106-59a8-84a9-b715cd3cfc1d
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -86,7 +86,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /5a0d0f69-55f8-4434-a3fc-6c583b985692
+    path: /48b27e9e-1e69-5cc0-998f-6f1d1138a029
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -112,7 +112,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /648a76b3-e49c-5688-8bba-54e83438c834
+    path: /fd9ba1b8-fc82-52ff-b5fa-594377428617
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -125,7 +125,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /dc15f503-9d6c-4b7d-9b97-0fe3a61d5eb4
+    path: /8636cf92-d82b-5288-835a-acdba0d05889
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -135,7 +135,7 @@ proxies:
   client-fingerprint: chrome
   name: 🇭🇰HK香港IF01
   password: 54395053-7086-4f39-b05e-cb4aad2c89b2
-  port: 49556
+  port: 32784
   server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
   skip-cert-verify: true
   sni: mpvideo.qpic.cn
@@ -159,8 +159,20 @@ proxies:
   client-fingerprint: chrome
   name: 🇼🇸TW台湾IF01
   password: 54395053-7086-4f39-b05e-cb4aad2c89b2
-  port: 38239
+  port: 39152
   server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  name: 🇼🇸TW台湾IF02
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 39152
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
   skip-cert-verify: true
   sni: mpvideo.qpic.cn
   type: anytls
@@ -170,18 +182,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   name: 🇸🇬SG狮城IF01
-  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
-  port: 33288
-  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
-  skip-cert-verify: true
-  sni: mpvideo.qpic.cn
-  type: anytls
-  udp: true
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  name: 🇸🇬SG狮城IF02
   password: 54395053-7086-4f39-b05e-cb4aad2c89b2
   port: 35531
   server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
@@ -193,10 +193,22 @@ proxies:
   - h2
   - http/1.1
   client-fingerprint: chrome
+  name: 🇸🇬SG狮城IF02
+  password: 54395053-7086-4f39-b05e-cb4aad2c89b2
+  port: 35531
+  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
+  skip-cert-verify: true
+  sni: mpvideo.qpic.cn
+  type: anytls
+  udp: true
+- alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
   name: 🇯🇵JP日本IF01
   password: 54395053-7086-4f39-b05e-cb4aad2c89b2
   port: 37098
-  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
   skip-cert-verify: true
   sni: mpvideo.qpic.cn
   type: anytls
@@ -219,8 +231,8 @@ proxies:
   client-fingerprint: chrome
   name: 🇺🇸US美国IF01
   password: 54395053-7086-4f39-b05e-cb4aad2c89b2
-  port: 30198
-  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
+  port: 48987
+  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
   skip-cert-verify: true
   sni: mpvideo.qpic.cn
   type: anytls
@@ -231,8 +243,8 @@ proxies:
   client-fingerprint: chrome
   name: 🇺🇸US美国IF02
   password: 54395053-7086-4f39-b05e-cb4aad2c89b2
-  port: 30198
-  server: f4dbeaed-e4c1-4a3a-a21b-0d6fef2b0db0.kunlun-oss.com
+  port: 48987
+  server: a4d1dff4-1aba-4f0b-80f2-d8d392ea6c0b.kunlun-oss.com
   skip-cert-verify: true
   sni: mpvideo.qpic.cn
   type: anytls
