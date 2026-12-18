@@ -163,6 +163,21 @@ proxies:
   servername: vjn9k4r0408bo7i6.fyzwbnxfyce1rpgi.xyz
 - name: 日本-1
   type: vless
+  server: jp03.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
+  port: 443
+  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
+    short-id: 94d3f4df
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 日本-2
+  type: vless
   server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
   port: 8443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
@@ -173,7 +188,7 @@ proxies:
   client-fingerprint: safari
   network: tcp
   servername: cdn-jp01.download.pikoport.com
-- name: 日本-2
+- name: 日本-3
   type: vless
   server: jp02.cbd12403-7946-4bbc-8127-2d9e5f1d50bc.genshinimpact.cyou
   port: 8443
@@ -185,7 +200,7 @@ proxies:
   client-fingerprint: ios
   network: tcp
   servername: cdn-jp02.download.pikoport.com
-- name: 日本-3
+- name: 日本-4
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -203,7 +218,7 @@ proxies:
     headers:
       Host: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
   servername: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
-- name: 日本-4
+- name: 日本-5
   type: vless
   server: cf.yfjc.sbs
   port: 443
@@ -221,7 +236,7 @@ proxies:
     headers:
       Host: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
   servername: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
-- name: 日本-5
+- name: 日本-6
   type: vless
   server: cf.yfjc.sbs
   port: 443
