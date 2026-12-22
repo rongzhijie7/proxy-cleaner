@@ -199,6 +199,60 @@ proxies:
   servername: fyhk2.fkdmgnreg.top
 - name: 台湾-1
   type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 7856
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: ya4fpSGroJlHgUeblUoy6DSkHmJxNzKvCyvsUFLb5B0
+    short-id: 1f4fadae643e31de
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.microsoft.com
+- name: 台湾-2
+  type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 6128
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: A_2BYwcaV6KJMA8uvwIovEOVNA_NGMalda4WYr2YokA
+    short-id: 14b589ce356132e3
+  client-fingerprint: chrome
+  network: tcp
+  servername: ajax.microsoft.com
+- name: 台湾-3
+  type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 5045
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: dXSlA1oCoZUnqTpBAhNTUsmL5_DlFtnF7DbCg9jYd3k
+    short-id: 26ee50ce4d072b89
+  client-fingerprint: chrome
+  network: tcp
+  servername: gateway.icloud.com
+- name: 台湾-4
+  type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
   uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
@@ -271,6 +325,60 @@ proxies:
   password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
 - name: 新加坡-6
   type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 9467
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: qtcBUnnONu0zgc3YCB3SBESQJvOUGMaK2jOmCuaiCRQ
+    short-id: 54598d3ec9d7f209
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.cloudflare.com
+- name: 新加坡-7
+  type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 7409
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: 6kw0oWDbY1Z-cd0yCa9QXB_ll1_f9NYISGlORtDU8Hw
+    short-id: 5705126b86857079
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.microsoft.com
+- name: 新加坡-8
+  type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 8606
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: 4dK1xO104hknltn7P8aBYjgag-sTCcboM9zCte8vJzc
+    short-id: e96c9e2cd094d338
+  client-fingerprint: chrome
+  network: tcp
+  servername: dl.google.com
+- name: 新加坡-9
+  type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
   uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
@@ -287,7 +395,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fysg1.fysingliky.com
-- name: 新加坡-7
+- name: 新加坡-10
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -305,7 +413,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fysg2.fysingliky.com
-- name: 新加坡-8
+- name: 新加坡-11
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -326,7 +434,7 @@ proxies:
     headers:
       Host: fysg1.fkdmgnreg.top
   servername: fysg1.fkdmgnreg.top
-- name: 新加坡-9
+- name: 新加坡-12
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -477,6 +585,24 @@ proxies:
   servername: swdist.apple.com
 - name: 日本-10
   type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 5226
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: SO7FOs2Fz3mmISk01G4seBNUWFPgfutqIqkJn5dX0GE
+    short-id: a5f7966b85165587
+  client-fingerprint: chrome
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 日本-11
+  type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
   uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
@@ -493,7 +619,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp1.fysingliky.com
-- name: 日本-11
+- name: 日本-12
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -511,7 +637,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp2.fysingliky.com
-- name: 日本-12
+- name: 日本-13
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -529,7 +655,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp3.fysingliky.com
-- name: 日本-13
+- name: 日本-14
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -550,7 +676,7 @@ proxies:
     headers:
       Host: fyjp1.fkdmgnreg.top
   servername: fyjp1.fkdmgnreg.top
-- name: 日本-14
+- name: 日本-15
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -655,6 +781,24 @@ proxies:
   servername: www.microsoft.com
 - name: 美国-6
   type: vless
+  server: cdn-sg-gerd.domestic.nowhere-backend.xyz
+  port: 7587
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: eIoCcSuOiE-N7TjMtBADLOoWLh7Fqi67GE-uX1ARhyI
+    short-id: 21e534fa0bd78697
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.apple.com
+- name: 美国-7
+  type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
   uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
@@ -671,7 +815,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus1.fysingliky.com
-- name: 美国-7
+- name: 美国-8
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -689,7 +833,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus2.fysingliky.com
-- name: 美国-8
+- name: 美国-9
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -707,7 +851,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus3.fysingliky.com
-- name: 美国-9
+- name: 美国-10
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -725,7 +869,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus4.fysingliky.com
-- name: 美国-10
+- name: 美国-11
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -743,7 +887,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus5.fysingliky.com
-- name: 美国-11
+- name: 美国-12
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -764,7 +908,7 @@ proxies:
     headers:
       Host: fyus1.fkdmgnreg.top
   servername: fyus1.fkdmgnreg.top
-- name: 美国-12
+- name: 美国-13
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
