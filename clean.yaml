@@ -1,490 +1,819 @@
 proxies:
 - name: 香港-1
   type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  server: aws-hk.nekocloud.pw
+  port: 54322
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
-  encryption: none
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: smsreuqvaq7vthx9.fyzwbnxfyce1rpgi.xyz
-  servername: smsreuqvaq7vthx9.fyzwbnxfyce1rpgi.xyz
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 9SyJKKpILp8ULkpBi7UeH5ed5i5IyNnwbNPKtTvu4S4
+    short-id: ceeebdff
+    support-x25519mlkem768: true
+  network: tcp
+  servername: download-porter.hoyoverse.com
 - name: 香港-2
   type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  server: aws-hk.nekocloud.pw
+  port: 54322
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
-  encryption: none
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: be58u093imq0gewf.fyzwbnxfyce1rpgi.xyz
-  servername: be58u093imq0gewf.fyzwbnxfyce1rpgi.xyz
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 9SyJKKpILp8ULkpBi7UeH5ed5i5IyNnwbNPKtTvu4S4
+    short-id: ceeebdff
+    support-x25519mlkem768: true
+  network: tcp
+  servername: download-porter.hoyoverse.com
 - name: 香港-3
   type: vless
-  server: cf.yfjc.sbs
-  port: 443
+  server: hkbn-1.ddns-go.de
+  port: 20140
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 9SyJKKpILp8ULkpBi7UeH5ed5i5IyNnwbNPKtTvu4S4
+    short-id: ceeebdff
+    support-x25519mlkem768: true
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 香港-4
+  type: vless
+  server: cdn-jp-pook.domestic.nowhere-backend.xyz
+  port: 6736
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: eQl-SJK4p72OE9NDNbyaCb-9uURzKk3DNL9tF1qW02A
+    short-id: 68afe7c9144f83e8
+  client-fingerprint: chrome
+  network: tcp
+  servername: www.microsoft.com
+- name: 香港-5
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: XDHuSzs7f3aN-xL0tP7H78m-KahQaQWasTbntCuLRQE
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyhk1.fysingliky.com
+- name: 香港-6
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: KWgao03rzhJ7ryjbrYk0VRm_24y7GMWG22U-CHoX8gA
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyhk2.fysingliky.com
+- name: 香港-7
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: _NTgs10hXuob-7qEqi3IBwQlC3hBPBXskhOZ4lVIBhM
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyhk3.fysingliky.com
+- name: 香港-8
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: peWL0pmo6nBI5RxSevPK2gE0qgTa58hUTR0PaXgXKmg
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyhk4.fysingliky.com
+- name: 香港-9
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: uYgy52befnMEn0RYWXsfTwPZHTQG0xNR1-p0dZsLsQc
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyhk5.fysingliky.com
+- name: 香港-10
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
   alterId: 0
   cipher: auto
   udp: true
   encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /upload
+    path: /cf/fyhk1
     headers:
-      Host: wjb3l6wtwn3br9bn.fyzwbnxfyce1rpgi.xyz
-  servername: wjb3l6wtwn3br9bn.fyzwbnxfyce1rpgi.xyz
+      Host: fyhk1.fkdmgnreg.top
+  servername: fyhk1.fkdmgnreg.top
+- name: 香港-11
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fyhk2
+    headers:
+      Host: fyhk2.fkdmgnreg.top
+  servername: fyhk2.fkdmgnreg.top
 - name: 台湾-1
   type: vless
-  server: cf.yfjc.sbs
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
   alterId: 0
   cipher: auto
   udp: true
+  flow: xtls-rprx-vision
   encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: j4zm031guqoy7mw8.fyzwbnxfyce1rpgi.xyz
-  servername: j4zm031guqoy7mw8.fyzwbnxfyce1rpgi.xyz
-- name: 台湾-2
-  type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
-  udp: true
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: qc6svd05p01r1rti.fyzwbnxfyce1rpgi.xyz
-  servername: qc6svd05p01r1rti.fyzwbnxfyce1rpgi.xyz
-- name: 台湾-3
-  type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
-  udp: true
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: kmkt7hrfr318bh8y.fyzwbnxfyce1rpgi.xyz
-  servername: kmkt7hrfr318bh8y.fyzwbnxfyce1rpgi.xyz
+  reality-opts:
+    public-key: WbkW4Lm2xm-WOkCX5kkpbjAw6hQUfDyQtH6-3QSJ0m0
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fytw1.fysingliky.com
 - name: 新加坡-1
-  type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  server: 66.90.116.75
+  port: 20000
+  ports: 20000-55000
+  mport: 20000-55000
   udp: true
-  encryption: none
-  tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: dah7n66dxgybctip.fyzwbnxfyce1rpgi.xyz
-  servername: dah7n66dxgybctip.fyzwbnxfyce1rpgi.xyz
+  sni: sg-fdc.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 新加坡-2
   type: vless
-  server: cf.yfjc.sbs
+  server: sg-fdc.xn--9kqp42aims.top
   port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
-  encryption: none
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: i0dqmh1pr4ft21ko.fyzwbnxfyce1rpgi.xyz
-  servername: i0dqmh1pr4ft21ko.fyzwbnxfyce1rpgi.xyz
+  client-fingerprint: ios
+  reality-opts:
+    public-key: _iWaLH2pokEmDeNWfpehYRF55Qi8yg_UhI3lVP6cHT4
+    short-id: 4b86efea
+    support-x25519mlkem768: true
+  network: tcp
+  servername: osxapps.itunes.apple.com
 - name: 新加坡-3
+  server: sg.xn--9kqp42aims.top
+  port: 65502
+  udp: true
+  skip-cert-verify: false
+  sni: sg.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
+- name: 新加坡-4
+  server: sg-gcp-01.xn--9kqp42aims.top
+  port: 65502
+  udp: true
+  skip-cert-verify: false
+  sni: sg-gcp-01.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+- name: 新加坡-5
+  server: sg-gcp-01.xn--9kqp42aims.top
+  port: 65502
+  udp: true
+  skip-cert-verify: false
+  sni: sg-gcp-01.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+- name: 新加坡-6
   type: vless
-  server: cf.yfjc.sbs
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: rXH7i8v4vGfNQY_LSVbmRdNGoC9W3Cb5NECA6aWv6wo
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fysg1.fysingliky.com
+- name: 新加坡-7
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: tdmj-lCJvXwulanZg5Agoofa7cpse2YhJgwUbsKdMGA
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fysg2.fysingliky.com
+- name: 新加坡-8
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
   alterId: 0
   cipher: auto
   udp: true
   encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /upload
+    path: /cf/fysg1
     headers:
-      Host: vjn9k4r0408bo7i6.fyzwbnxfyce1rpgi.xyz
-  servername: vjn9k4r0408bo7i6.fyzwbnxfyce1rpgi.xyz
+      Host: fysg1.fkdmgnreg.top
+  servername: fysg1.fkdmgnreg.top
+- name: 新加坡-9
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fysg2
+    headers:
+      Host: fysg2.fkdmgnreg.top
+  servername: fysg2.fkdmgnreg.top
 - name: 日本-1
   type: vless
-  server: jp03.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
-  port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: aws-jp.nekocloud.pw
+  port: 54321
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: safari
+  client-fingerprint: ios
   reality-opts:
-    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
-    short-id: 94d3f4df
+    public-key: lUAIL2pckjRfQk11ttEJM4GWPp_h5VZK_c95eGxcBgs
+    short-id: 28b45d31
+    support-x25519mlkem768: true
   network: tcp
   servername: download-porter.hoyoverse.com
 - name: 日本-2
   type: vless
-  server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
-  port: 8443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: aws-jp.nekocloud.pw
+  port: 54321
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: safari
-  network: tcp
-  servername: cdn-jp01.download.pikoport.com
-- name: 日本-3
-  type: vless
-  server: jp02.cbd12403-7946-4bbc-8127-2d9e5f1d50bc.genshinimpact.cyou
-  port: 8443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
-  udp: true
-  tls: true
-  skip-cert-verify: false
-  flow: xtls-rprx-vision
   client-fingerprint: ios
+  reality-opts:
+    public-key: lUAIL2pckjRfQk11ttEJM4GWPp_h5VZK_c95eGxcBgs
+    short-id: 28b45d31
+    support-x25519mlkem768: true
   network: tcp
-  servername: cdn-jp02.download.pikoport.com
+  servername: download-porter.hoyoverse.com
+- name: 日本-3
+  server: jpyh2.xn--9kqp42aims.top
+  port: 20832
+  udp: true
+  skip-cert-verify: false
+  sni: jpyh2.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 日本-4
-  type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  server: jpyh.xn--9kqp42aims.top
+  port: 65502
   udp: true
-  encryption: none
-  tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
-  servername: munt0nf61wa8dlm6.fyzwbnxfyce1rpgi.xyz
+  sni: jpyh.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 日本-5
-  type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  server: jpyh.xn--9kqp42aims.top
+  port: 65502
   udp: true
-  encryption: none
-  tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
-  servername: m4c3a0rbwx5i7kxj.fyzwbnxfyce1rpgi.xyz
+  sni: jpyh.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 日本-6
   type: vless
-  server: cf.yfjc.sbs
+  server: jpsb01.xn--9kqp42aims.top
   port: 443
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 31eALXuX1vjl8-4MDwAyrpuZx1wrTr_qBA1gG15IkE8
+    short-id: 7f2940ff
+    support-x25519mlkem768: true
+  network: tcp
+  servername: osxapps.itunes.apple.com
+- name: 日本-7
+  type: vless
+  server: jpsb02.xn--9kqp42aims.top
+  port: 443
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: T9pcrWuHZSRwYA0X4-doaLelgexCT8UEslkbQXEKaXc
+    short-id: d92e6172
+    support-x25519mlkem768: true
+  network: tcp
+  servername: osxapps.itunes.apple.com
+- name: 日本-8
+  type: vless
+  server: jpsb03.xn--9kqp42aims.top
+  port: 443
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: nxRLsmUNVvP8Vzmt19f_w1PeJ-9_iG_pHecDWxW8DxU
+    short-id: 60eebf51
+    support-x25519mlkem768: true
+  network: tcp
+  servername: osxapps.itunes.apple.com
+- name: 日本-9
+  type: vless
+  server: cdn-jp-pook.domestic.nowhere-backend.xyz
+  port: 7185
   uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: m0IRiI3EipRwvNHd1dJIm7iCxpz-ny-kaFNdPkTwtBI
+    short-id: 0dbf5cab8ac47793
+  client-fingerprint: chrome
+  network: tcp
+  servername: swdist.apple.com
+- name: 日本-10
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: UfvYLQqtd-K3fV8_3BIiGVGwtzjCuKjhHoGdt4FWAH4
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyjp1.fysingliky.com
+- name: 日本-11
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: ID-hA9PPnOoZBur91jxo86nAW04PIcAcwljCAW4YTlc
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyjp2.fysingliky.com
+- name: 日本-12
+  type: vless
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  reality-opts:
+    public-key: yRq0y7MaRqPeJm5XPadutpFTiVhtImBWvxNp4as7wH4
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyjp3.fysingliky.com
+- name: 日本-13
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
   alterId: 0
   cipher: auto
   udp: true
   encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /upload
+    path: /cf/fyjp1
     headers:
-      Host: 89b00tcnpxh2cos6.fyzwbnxfyce1rpgi.xyz
-  servername: 89b00tcnpxh2cos6.fyzwbnxfyce1rpgi.xyz
+      Host: fyjp1.fkdmgnreg.top
+  servername: fyjp1.fkdmgnreg.top
+- name: 日本-14
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fyjp2
+    headers:
+      Host: fyjp2.fkdmgnreg.top
+  servername: fyjp2.fkdmgnreg.top
+- name: 韩国-1
+  server: kr-01.xn--9kqp42aims.top
+  port: 65503
+  udp: true
+  skip-cert-verify: false
+  sni: kr-01.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
+- name: 韩国-2
+  server: kr-01.xn--9kqp42aims.top
+  port: 65503
+  udp: true
+  skip-cert-verify: false
+  sni: kr-01.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 美国-1
   type: vless
-  server: us01.d168f27a-5efc-4699-891d-eda6ea40be1d.genshinimpact.cyou
+  server: us-los03.xn--9kqp42aims.top
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
+  client-fingerprint: ios
   reality-opts:
-    public-key: eN-hpk_h3mbxeGOfINunn7Ij_nsfFkgja3w5breOygg
-    short-id: 296d5815
+    public-key: J5-8PDywd9yoUvp6n8Ap7arE2t1RWvz3tgxYMBqg_mw
+    short-id: ac408956
+    support-x25519mlkem768: true
   network: tcp
-  servername: download.windowsupdate.com
+  servername: osxapps.itunes.apple.com
 - name: 美国-2
-  type: vless
-  server: 148.135.105.206
-  port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: us-los03.xn--9kqp42aims.top
+  port: 65503
   udp: true
-  tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: eN-hpk_h3mbxeGOfINunn7Ij_nsfFkgja3w5breOygg
-    short-id: 296d5815
-  network: tcp
-  servername: download.windowsupdate.com
+  sni: us-los03.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
 - name: 美国-3
-  type: vless
-  server: us02.4b214271-fd51-4e6b-9303-fe6e915f406d.genshinimpact.cyou
-  port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: us-los02.xn--9kqp42aims.top
+  port: 20000
+  ports: 20000-55000
+  mport: 20000-55000
   udp: true
-  tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: bKG1vbvrxm4NfSqBx-0Co84M_uLLEEftv2Ql8G7rjhM
-    short-id: 157eb31c
-  network: tcp
-  servername: www.bing.com
+  sni: us-los02.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
 - name: 美国-4
-  type: vless
-  server: 148.135.105.211
-  port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: us-los02.xn--9kqp42aims.top
+  port: 20000
+  ports: 20000-55000
+  mport: 20000-55000
   udp: true
-  tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: bKG1vbvrxm4NfSqBx-0Co84M_uLLEEftv2Ql8G7rjhM
-    short-id: 157eb31c
-  network: tcp
-  servername: www.bing.com
+  sni: us-los02.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
 - name: 美国-5
   type: vless
-  server: us03.e8cdce9e-40a0-4487-8a8d-de8de7d8f3c8.genshinimpact.cyou
-  port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  server: cdn-jp-pook.domestic.nowhere-backend.xyz
+  port: 7222
+  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  alterId: 0
+  cipher: auto
   udp: true
+  flow: xtls-rprx-vision
+  encryption: none
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
   reality-opts:
-    public-key: TC-wWnqm1nHfUrk4q8JEdhHxAEoXngklzEoDd4-qnBA
-    short-id: 5633178b
+    public-key: -y_sGlu-aD3MBve2LMP6ihYk7U3QUQn3ZUzxGOhu-RU
+    short-id: 1df922e6ef69fd9b
+  client-fingerprint: chrome
   network: tcp
-  servername: digitalassets-shop.tesla.com
+  servername: www.microsoft.com
 - name: 美国-6
   type: vless
-  server: 148.135.105.212
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
   udp: true
+  flow: xtls-rprx-vision
+  encryption: none
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
   reality-opts:
-    public-key: TC-wWnqm1nHfUrk4q8JEdhHxAEoXngklzEoDd4-qnBA
-    short-id: 5633178b
+    public-key: hIGmE4im_vByuB5ibQly1iULHIEPXzIRucjFnyyi1VU
+    short-id: 914b1cdc7d
+  client-fingerprint: chrome
   network: tcp
-  servername: digitalassets-shop.tesla.com
+  servername: fyus1.fysingliky.com
 - name: 美国-7
   type: vless
-  server: ctcu.alidns-1.com
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
   udp: true
+  flow: xtls-rprx-vision
+  encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /dd73283c-c37a-43b1-b514-65a9861bdd6d
-    headers:
-      Host: us3.chinapolice.lol
-  servername: us3.chinapolice.lol
+  reality-opts:
+    public-key: uIA70ziHkgQR9kJXoyu7O2143SadqI7lImFOlu_jmk8
+    short-id: 4b840d
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyus2.fysingliky.com
 - name: 美国-8
   type: vless
-  server: 8f075ed5.alidns-3.com
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
   udp: true
+  flow: xtls-rprx-vision
+  encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /dd73283c-c37a-43b1-b514-65a9861bdd6d
-    headers:
-      Host: us3.chinapolice.lol
-  servername: us3.chinapolice.lol
+  reality-opts:
+    public-key: yJZMnSmDm4MCv7bqy5UefD6-bYMGMXdnJsXlayXjmVY
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyus3.fysingliky.com
 - name: 美国-9
   type: vless
-  server: 172.64.229.88
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
   udp: true
+  flow: xtls-rprx-vision
+  encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /dd73283c-c37a-43b1-b514-65a9861bdd6d
-    headers:
-      Host: us3.chinapolice.lol
-  servername: us3.chinapolice.lol
+  reality-opts:
+    public-key: j8xdji2CvKN-gTag6rumOhobpnA3V6I_PUVt_88Zjzs
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyus4.fysingliky.com
 - name: 美国-10
   type: vless
-  server: ctcu.alidns-1.com
+  server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
   udp: true
+  flow: xtls-rprx-vision
+  encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /39321c28-b618-4e2e-ae9f-9509449bd612
-    headers:
-      Host: us5.chinapolice.lol
-  servername: us5.chinapolice.lol
+  reality-opts:
+    public-key: D2UF5sWnRLyaGbcQ9t5tRfWNF9YaYj1NGe6dO4rOumo
+    short-id: 17c32ee67115ce
+  client-fingerprint: chrome
+  network: tcp
+  servername: fyus5.fysingliky.com
 - name: 美国-11
   type: vless
-  server: 8f075ed5.alidns-3.com
+  server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
   udp: true
+  encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /39321c28-b618-4e2e-ae9f-9509449bd612
+    path: /cf/fyus1
     headers:
-      Host: us5.chinapolice.lol
-  servername: us5.chinapolice.lol
+      Host: fyus1.fkdmgnreg.top
+  servername: fyus1.fkdmgnreg.top
 - name: 美国-12
   type: vless
-  server: 172.64.229.88
+  server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
-  udp: true
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /39321c28-b618-4e2e-ae9f-9509449bd612
-    headers:
-      Host: us5.chinapolice.lol
-  servername: us5.chinapolice.lol
-- name: 美国-13
-  type: vless
-  server: cf.yfjc.sbs
-  port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
   alterId: 0
   cipher: auto
   udp: true
   encryption: none
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /upload
+    path: /cf/fyus2
     headers:
-      Host: 94o3b2nhopr2w66t.fyzwbnxfyce1rpgi.xyz
-  servername: 94o3b2nhopr2w66t.fyzwbnxfyce1rpgi.xyz
-- name: 美国-14
+      Host: fyus2.fkdmgnreg.top
+  servername: fyus2.fkdmgnreg.top
+- name: 德国-1
   type: vless
-  server: cf.yfjc.sbs
+  server: de-01.xn--9kqp42aims.top
   port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
-  encryption: none
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: 20i6gctaf29dwbsv.fyzwbnxfyce1rpgi.xyz
-  servername: 20i6gctaf29dwbsv.fyzwbnxfyce1rpgi.xyz
-- name: 美国-15
+  client-fingerprint: ios
+  reality-opts:
+    public-key: fyEP9fBnjiwjwBhzkqPvP9J8pwaOh_qK2hs_ddv7M14
+    short-id: 99dd20b2
+    support-x25519mlkem768: true
+  network: tcp
+  servername: osxapps.itunes.apple.com
+- name: 德国-2
   type: vless
-  server: cf.yfjc.sbs
+  server: de-01.xn--9kqp42aims.top
   port: 443
-  uuid: a4adf959-f282-471e-aa6d-d02146171a74
-  alterId: 0
-  cipher: auto
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
-  encryption: none
+  flow: xtls-rprx-vision
   tls: true
   skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /upload
-    headers:
-      Host: atkkd3quet5923pf.fyzwbnxfyce1rpgi.xyz
-  servername: atkkd3quet5923pf.fyzwbnxfyce1rpgi.xyz
+  client-fingerprint: ios
+  reality-opts:
+    public-key: fyEP9fBnjiwjwBhzkqPvP9J8pwaOh_qK2hs_ddv7M14
+    short-id: 99dd20b2
+    support-x25519mlkem768: true
+  network: tcp
+  servername: osxapps.itunes.apple.com
