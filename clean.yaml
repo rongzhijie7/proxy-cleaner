@@ -296,6 +296,36 @@ proxies:
   servername: fyhk2.fkdmgnreg.top
 - name: 台湾-1
   type: vless
+  server: aws-link28.lxyun.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: I0KCN29MUCJ9CnUptlwBK4Nr-NZZUNh0bQj5aXxKrDY
+    short-id: 0b03cf9a
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 台湾-2
+  type: vless
+  server: aws-link62.lxyun.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: BbGC1BZ5U8aNMklg5wKBTwgPdLSWZjBYb1KL3HWsCA0
+    short-id: e5e319f4
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 台湾-3
+  type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
   uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
@@ -443,6 +473,73 @@ proxies:
   servername: download-porter.hoyoverse.com
 - name: 新加坡-11
   type: vless
+  server: cfyes.7770008.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/sg1
+    headers:
+      Host: lx-sg1.7770006.xyz
+  servername: lx-sg1.7770006.xyz
+- name: 新加坡-12
+  type: vless
+  server: cfyes.7770008.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/sg1
+    headers:
+      Host: lx-sg1.7770006.xyz
+  servername: lx-sg1.7770006.xyz
+- name: 新加坡-13
+  type: vless
+  server: cfyes.7770008.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/sg1
+    headers:
+      Host: lx-sg1.7770006.xyz
+  servername: lx-sg1.7770006.xyz
+- name: 新加坡-14
+  server: 66.90.98.35
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: iosapps.itunes.apple.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 2b6c9b75b2ef903fbe66ee91d1801941dea0ddb5429505ae3bce65e2fb17ad45
+- name: 新加坡-15
+  server: 66.90.98.35
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: iosapps.itunes.apple.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 2b6c9b75b2ef903fbe66ee91d1801941dea0ddb5429505ae3bce65e2fb17ad45
+- name: 新加坡-16
+  type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
   uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
@@ -459,7 +556,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fysg1.fysingliky.com
-- name: 新加坡-12
+- name: 新加坡-17
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -477,7 +574,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fysg2.fysingliky.com
-- name: 新加坡-13
+- name: 新加坡-18
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -498,7 +595,7 @@ proxies:
     headers:
       Host: fysg1.fkdmgnreg.top
   servername: fysg1.fkdmgnreg.top
-- name: 新加坡-14
+- name: 新加坡-19
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -599,19 +696,22 @@ proxies:
   servername: osxapps.itunes.apple.com
 - name: 日本-7
   type: vless
-  server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
-  port: 8443
+  server: jp03.73c01f37-d10a-4317-a43a-380fc51d0bc4.genshinimpact.cyou
+  port: 443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
   udp: true
   tls: true
   skip-cert-verify: false
   flow: xtls-rprx-vision
   client-fingerprint: safari
+  reality-opts:
+    public-key: upIlaFG6DWfKE8wjn_qXYqb9ohDNavC3LRayjJ4Wp1o
+    short-id: 94d3f4df
   network: tcp
-  servername: cdn-jp01.download.pikoport.com
+  servername: download-porter.hoyoverse.com
 - name: 日本-8
   type: vless
-  server: 13.230.41.151
+  server: jp01.5392a812-9a56-456f-b89a-9e5b4208168a.genshinimpact.cyou
   port: 8443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
   udp: true
@@ -623,6 +723,18 @@ proxies:
   servername: cdn-jp01.download.pikoport.com
 - name: 日本-9
   type: vless
+  server: 13.230.41.151
+  port: 8443
+  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  network: tcp
+  servername: cdn-jp01.download.pikoport.com
+- name: 日本-10
+  type: vless
   server: jp02.cbd12403-7946-4bbc-8127-2d9e5f1d50bc.genshinimpact.cyou
   port: 8443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
@@ -633,7 +745,7 @@ proxies:
   client-fingerprint: ios
   network: tcp
   servername: cdn-jp02.download.pikoport.com
-- name: 日本-10
+- name: 日本-11
   type: vless
   server: 3.112.46.154
   port: 8443
@@ -645,7 +757,7 @@ proxies:
   client-fingerprint: ios
   network: tcp
   servername: cdn-jp02.download.pikoport.com
-- name: 日本-11
+- name: 日本-12
   type: vless
   server: cdn-jp-pook.domestic.nowhere-backend.xyz
   port: 7185
@@ -663,7 +775,52 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: swdist.apple.com
-- name: 日本-12
+- name: 日本-13
+  type: vless
+  server: cfyes.7770006.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /liangxin/data/jp
+    headers:
+      Host: jp1-lx.7770006.xyz
+  servername: jp1-lx.7770006.xyz
+- name: 日本-14
+  type: vless
+  server: cfyes.7770006.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /liangxin/data
+    headers:
+      Host: jp2-lx.7770006.xyz
+  servername: jp2-lx.7770006.xyz
+- name: 日本-15
+  type: vless
+  server: cfyes.7770006.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/dash/jp
+    headers:
+      Host: jp3-lx.7770006.xyz
+  servername: jp3-lx.7770006.xyz
+- name: 日本-16
   type: vless
   server: aws-link13.lxyun.xyz
   port: 443
@@ -678,7 +835,7 @@ proxies:
     short-id: 131baaed
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-13
+- name: 日本-17
   type: vless
   server: aws-link14.lxyun.xyz
   port: 443
@@ -693,7 +850,7 @@ proxies:
     short-id: 93d482c0
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-14
+- name: 日本-18
   type: vless
   server: aws-link19.lxyun.xyz
   port: 443
@@ -708,7 +865,7 @@ proxies:
     short-id: '44099498'
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-15
+- name: 日本-19
   type: vless
   server: aws-link20.lxyun.xyz
   port: 443
@@ -723,7 +880,7 @@ proxies:
     short-id: 6314e825
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-16
+- name: 日本-20
   type: vless
   server: aws-link23.lxyun.xyz
   port: 443
@@ -738,7 +895,51 @@ proxies:
     short-id: ba826a54
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-17
+- name: 日本-21
+  server: aws-linkhy15.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp.biliimg.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
+- name: 日本-22
+  server: aws-linkhy16.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp2.biliimg.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
+- name: 日本-23
+  server: aws-linkhy17.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp3.biliimg.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: a52eee8669d92360a913a3fc101157e2bdc182947a377831abbccc31928decce
+- name: 日本-24
+  server: aws-linkhy18.lxyun.xyz
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-jp4.biliimg.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: a52eee8669d92360a913a3fc101157e2bdc182947a377831abbccc31928decce
+- name: 日本-25
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -756,7 +957,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp1.fysingliky.com
-- name: 日本-18
+- name: 日本-26
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -774,7 +975,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp2.fysingliky.com
-- name: 日本-19
+- name: 日本-27
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -792,7 +993,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp3.fysingliky.com
-- name: 日本-20
+- name: 日本-28
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -813,7 +1014,7 @@ proxies:
     headers:
       Host: fyjp1.fkdmgnreg.top
   servername: fyjp1.fkdmgnreg.top
-- name: 日本-21
+- name: 日本-29
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -855,50 +1056,26 @@ proxies:
   obfs: salamander
   obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 美国-1
-  type: vless
-  server: us-los03.xn--9kqp42aims.top
-  port: 443
-  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  server: us-los02.xn--9kqp42aims.top
+  port: 20000
+  ports: 20000-55000
+  mport: 20000-55000
   udp: true
-  flow: xtls-rprx-vision
-  tls: true
   skip-cert-verify: false
-  client-fingerprint: ios
-  reality-opts:
-    public-key: J5-8PDywd9yoUvp6n8Ap7arE2t1RWvz3tgxYMBqg_mw
-    short-id: ac408956
-    support-x25519mlkem768: true
-  network: tcp
-  servername: osxapps.itunes.apple.com
+  sni: us-los02.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
 - name: 美国-2
-  server: us-los03.xn--9kqp42aims.top
-  port: 65503
+  server: us-los02.xn--9kqp42aims.top
+  port: 20000
+  ports: 20000-55000
+  mport: 20000-55000
   udp: true
   skip-cert-verify: false
-  sni: us-los03.xn--9kqp42aims.top
+  sni: us-los02.xn--9kqp42aims.top
   type: hysteria2
   password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
 - name: 美国-3
-  server: us-los02.xn--9kqp42aims.top
-  port: 20000
-  ports: 20000-55000
-  mport: 20000-55000
-  udp: true
-  skip-cert-verify: false
-  sni: us-los02.xn--9kqp42aims.top
-  type: hysteria2
-  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
-- name: 美国-4
-  server: us-los02.xn--9kqp42aims.top
-  port: 20000
-  ports: 20000-55000
-  mport: 20000-55000
-  udp: true
-  skip-cert-verify: false
-  sni: us-los02.xn--9kqp42aims.top
-  type: hysteria2
-  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
-- name: 美国-5
   type: vless
   server: us01.d168f27a-5efc-4699-891d-eda6ea40be1d.genshinimpact.cyou
   port: 443
@@ -913,7 +1090,7 @@ proxies:
     short-id: 296d5815
   network: tcp
   servername: download.windowsupdate.com
-- name: 美国-6
+- name: 美国-4
   type: vless
   server: 148.135.105.206
   port: 443
@@ -928,7 +1105,7 @@ proxies:
     short-id: 296d5815
   network: tcp
   servername: download.windowsupdate.com
-- name: 美国-7
+- name: 美国-5
   type: vless
   server: us02.4b214271-fd51-4e6b-9303-fe6e915f406d.genshinimpact.cyou
   port: 443
@@ -943,7 +1120,7 @@ proxies:
     short-id: 157eb31c
   network: tcp
   servername: www.bing.com
-- name: 美国-8
+- name: 美国-6
   type: vless
   server: 148.135.105.211
   port: 443
@@ -958,7 +1135,7 @@ proxies:
     short-id: 157eb31c
   network: tcp
   servername: www.bing.com
-- name: 美国-9
+- name: 美国-7
   type: vless
   server: us03.e8cdce9e-40a0-4487-8a8d-de8de7d8f3c8.genshinimpact.cyou
   port: 443
@@ -973,7 +1150,7 @@ proxies:
     short-id: 5633178b
   network: tcp
   servername: digitalassets-shop.tesla.com
-- name: 美国-10
+- name: 美国-8
   type: vless
   server: 148.135.105.212
   port: 443
@@ -988,9 +1165,39 @@ proxies:
     short-id: 5633178b
   network: tcp
   servername: digitalassets-shop.tesla.com
-- name: 美国-11
+- name: 美国-9
   type: vless
   server: ctcu.alidns-1.com
+  port: 443
+  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /dd73283c-c37a-43b1-b514-65a9861bdd6d
+    headers:
+      Host: us1.chinapolice.lol
+  servername: us1.chinapolice.lol
+- name: 美国-10
+  type: vless
+  server: 8f075ed5.alidns-3.com
+  port: 443
+  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /dd73283c-c37a-43b1-b514-65a9861bdd6d
+    headers:
+      Host: us1.chinapolice.lol
+  servername: us1.chinapolice.lol
+- name: 美国-11
+  type: vless
+  server: 172.64.229.88
   port: 443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
   udp: true
@@ -1005,36 +1212,6 @@ proxies:
   servername: us1.chinapolice.lol
 - name: 美国-12
   type: vless
-  server: 8f075ed5.alidns-3.com
-  port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
-  udp: true
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /dd73283c-c37a-43b1-b514-65a9861bdd6d
-    headers:
-      Host: us1.chinapolice.lol
-  servername: us1.chinapolice.lol
-- name: 美国-13
-  type: vless
-  server: 172.64.229.88
-  port: 443
-  uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
-  udp: true
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /dd73283c-c37a-43b1-b514-65a9861bdd6d
-    headers:
-      Host: us1.chinapolice.lol
-  servername: us1.chinapolice.lol
-- name: 美国-14
-  type: vless
   server: ctcu.alidns-1.com
   port: 443
   uuid: 0ad8f7d9-85a2-45f3-9948-27903a20ec29
@@ -1048,7 +1225,7 @@ proxies:
     headers:
       Host: us9.chinapolice.lol
   servername: us9.chinapolice.lol
-- name: 美国-15
+- name: 美国-13
   type: vless
   server: 8f075ed5.alidns-3.com
   port: 443
@@ -1063,7 +1240,7 @@ proxies:
     headers:
       Host: us9.chinapolice.lol
   servername: us9.chinapolice.lol
-- name: 美国-16
+- name: 美国-14
   type: vless
   server: 172.64.229.88
   port: 443
@@ -1078,7 +1255,7 @@ proxies:
     headers:
       Host: us9.chinapolice.lol
   servername: us9.chinapolice.lol
-- name: 美国-17
+- name: 美国-15
   type: vless
   server: cdn-jp-pook.domestic.nowhere-backend.xyz
   port: 7222
@@ -1096,7 +1273,159 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: www.microsoft.com
+- name: 美国-16
+  type: vless
+  server: cfyes.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/us
+    headers:
+      Host: lx-us1.777096.xyz
+  servername: lx-us1.777096.xyz
+- name: 美国-17
+  type: vless
+  server: cfyes.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/us
+    headers:
+      Host: lx-us2.777096.xyz
+  servername: lx-us2.777096.xyz
 - name: 美国-18
+  type: vless
+  server: cfyes.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/us
+    headers:
+      Host: lx-us3.777096.xyz
+  servername: lx-us3.777096.xyz
+- name: 美国-19
+  type: vless
+  server: cfyes.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/us
+    headers:
+      Host: lx-us4.777096.xyz
+  servername: lx-us4.777096.xyz
+- name: 美国-20
+  type: vless
+  server: cfyes.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /liangxin/us
+    headers:
+      Host: lx-us5.777096.xyz
+  servername: lx-us5.777096.xyz
+- name: 美国-21
+  type: vless
+  server: lxyus1.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: ulU6wfyain_FQnYt23NGunTAfBQNLhIBY49mvekiQB0
+    short-id: ca032f81
+  network: tcp
+  servername: iosapps.itunes.apple.com
+- name: 美国-22
+  type: vless
+  server: lxyus3.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: paFz5M87V_EcKgUk7C9MlHYCTkOMLTNVe-h-6mSHOAk
+    short-id: cffc91ca
+  network: tcp
+  servername: iosapps.itunes.apple.com
+- name: 美国-23
+  server: lxyus1.777078.xyz
+  port: 443
+  udp: true
+  skip-cert-verify: true
+  sni: iosapps.itunes.apple.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 4b10f090c73e5d841d56f81373b56168fd446a96adf85427738c6ef6c414b01b
+- name: 美国-24
+  server: lxyus2.777078.xyz
+  port: 443
+  udp: true
+  skip-cert-verify: true
+  sni: iosapps.itunes.apple.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 58f2df9e444565f71bcdf624069d51ded4d699b648d59f1bf197e9aac859b9bc
+- name: 美国-25
+  server: lxyus3.777078.xyz
+  port: 443
+  udp: true
+  skip-cert-verify: true
+  sni: iosapps.itunes.apple.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: ee961590f9558c24cef02e44d1f54e9cd21fc929ae627f2e18fe5b3d67ca5561
+- name: 美国-26
+  server: lxyus4.777078.xyz
+  port: 443
+  udp: true
+  skip-cert-verify: true
+  sni: iosapps.itunes.apple.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 4df742862fb9f529f841048ff99a914ae2ce83cbfa13ccf15618f72bc32f2650
+- name: 美国-27
+  server: 203.10.97.121
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: www.apple.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: 7883472b634b93a7ec09a020fdbd4b1ac7b0accc7569028dfaeb54c6384677c1
+- name: 美国-28
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1114,7 +1443,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus1.fysingliky.com
-- name: 美国-19
+- name: 美国-29
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1132,7 +1461,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus2.fysingliky.com
-- name: 美国-20
+- name: 美国-30
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1150,7 +1479,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus3.fysingliky.com
-- name: 美国-21
+- name: 美国-31
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1168,7 +1497,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus4.fysingliky.com
-- name: 美国-22
+- name: 美国-32
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1186,7 +1515,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus5.fysingliky.com
-- name: 美国-23
+- name: 美国-33
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -1207,7 +1536,7 @@ proxies:
     headers:
       Host: fyus1.fkdmgnreg.top
   servername: fyus1.fkdmgnreg.top
-- name: 美国-24
+- name: 美国-34
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -1228,6 +1557,58 @@ proxies:
     headers:
       Host: fyus2.fkdmgnreg.top
   servername: fyus2.fkdmgnreg.top
+- name: 英国-1
+  type: vless
+  server: cfyes.777078.xyz
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /liangxin/gb1
+    headers:
+      Host: gb-lx.777096.xyz
+  servername: gb-lx.777096.xyz
+- name: 英国-2
+  type: vless
+  server: 62.164.143.252
+  port: 443
+  uuid: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  udp: true
+  tls: true
+  skip-cert-verify: false
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  reality-opts:
+    public-key: a9I2uA3NNZA6uBAe3Tui9vZ8CG5MrMaYOifWrAdc0zg
+    short-id: a8609be8
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 英国-3
+  server: 62.164.143.251
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-gb.biliimg.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: f7d837d9a8fd47ae4f18de5a72430fb02f7e4c6e37a8823db929a1e1b8792aa1
+- name: 英国-4
+  server: 62.164.143.251
+  port: 60000
+  ports: 60000-65530
+  mport: 60000-65530
+  udp: true
+  skip-cert-verify: true
+  sni: bilibili-gb.biliimg.com
+  type: hysteria2
+  password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
+  fingerprint: f7d837d9a8fd47ae4f18de5a72430fb02f7e4c6e37a8823db929a1e1b8792aa1
 - name: 德国-1
   type: vless
   server: de-01.xn--9kqp42aims.top
