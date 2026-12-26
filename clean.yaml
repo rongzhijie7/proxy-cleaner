@@ -658,22 +658,6 @@ proxies:
   obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 日本-4
   type: vless
-  server: jpsb01.xn--9kqp42aims.top
-  port: 443
-  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: ios
-  reality-opts:
-    public-key: 31eALXuX1vjl8-4MDwAyrpuZx1wrTr_qBA1gG15IkE8
-    short-id: 7f2940ff
-    support-x25519mlkem768: true
-  network: tcp
-  servername: osxapps.itunes.apple.com
-- name: 日本-5
-  type: vless
   server: jpsb02.xn--9kqp42aims.top
   port: 443
   uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
@@ -688,7 +672,7 @@ proxies:
     support-x25519mlkem768: true
   network: tcp
   servername: osxapps.itunes.apple.com
-- name: 日本-6
+- name: 日本-5
   type: vless
   server: jpsb03.xn--9kqp42aims.top
   port: 443
@@ -704,7 +688,7 @@ proxies:
     support-x25519mlkem768: true
   network: tcp
   servername: osxapps.itunes.apple.com
-- name: 日本-7
+- name: 日本-6
   type: vless
   server: cdn-jp-pook.domestic.nowhere-backend.xyz
   port: 7185
@@ -722,7 +706,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: swdist.apple.com
-- name: 日本-8
+- name: 日本-7
   type: vless
   server: cfyes.7770006.xyz
   port: 443
@@ -737,7 +721,7 @@ proxies:
     headers:
       Host: jp1-lx.7770006.xyz
   servername: jp1-lx.7770006.xyz
-- name: 日本-9
+- name: 日本-8
   type: vless
   server: cfyes.7770006.xyz
   port: 443
@@ -752,7 +736,7 @@ proxies:
     headers:
       Host: jp2-lx.7770006.xyz
   servername: jp2-lx.7770006.xyz
-- name: 日本-10
+- name: 日本-9
   type: vless
   server: cfyes.7770006.xyz
   port: 443
@@ -767,7 +751,7 @@ proxies:
     headers:
       Host: jp3-lx.7770006.xyz
   servername: jp3-lx.7770006.xyz
-- name: 日本-11
+- name: 日本-10
   type: vless
   server: aws-link13.lxyun.xyz
   port: 443
@@ -782,7 +766,7 @@ proxies:
     short-id: 131baaed
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-12
+- name: 日本-11
   type: vless
   server: aws-link14.lxyun.xyz
   port: 443
@@ -797,7 +781,7 @@ proxies:
     short-id: 93d482c0
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-13
+- name: 日本-12
   type: vless
   server: aws-link19.lxyun.xyz
   port: 443
@@ -812,7 +796,7 @@ proxies:
     short-id: '44099498'
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-14
+- name: 日本-13
   type: vless
   server: aws-link20.lxyun.xyz
   port: 443
@@ -827,7 +811,7 @@ proxies:
     short-id: 6314e825
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-15
+- name: 日本-14
   type: vless
   server: aws-link23.lxyun.xyz
   port: 443
@@ -842,7 +826,7 @@ proxies:
     short-id: ba826a54
   network: tcp
   servername: download-porter.hoyoverse.com
-- name: 日本-16
+- name: 日本-15
   server: aws-linkhy15.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -853,7 +837,7 @@ proxies:
   type: hysteria2
   password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
   fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
-- name: 日本-17
+- name: 日本-16
   server: aws-linkhy16.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -864,7 +848,7 @@ proxies:
   type: hysteria2
   password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
   fingerprint: 95b89cf256ca58006f8d2f090bc8a6ca89b385f424852e82b59f2af384b142d7
-- name: 日本-18
+- name: 日本-17
   server: aws-linkhy17.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -875,7 +859,7 @@ proxies:
   type: hysteria2
   password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
   fingerprint: a52eee8669d92360a913a3fc101157e2bdc182947a377831abbccc31928decce
-- name: 日本-19
+- name: 日本-18
   server: aws-linkhy18.lxyun.xyz
   port: 60000
   ports: 60000-65530
@@ -886,7 +870,7 @@ proxies:
   type: hysteria2
   password: f4e9c3c2-6d36-4d28-9f95-b6c861cf994b
   fingerprint: a52eee8669d92360a913a3fc101157e2bdc182947a377831abbccc31928decce
-- name: 日本-20
+- name: 日本-19
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -904,7 +888,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp1.fysingliky.com
-- name: 日本-21
+- name: 日本-20
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -922,7 +906,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp2.fysingliky.com
-- name: 日本-22
+- name: 日本-21
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -940,7 +924,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp3.fysingliky.com
-- name: 日本-23
+- name: 日本-22
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -961,7 +945,7 @@ proxies:
     headers:
       Host: fyjp1.fkdmgnreg.top
   servername: fyjp1.fkdmgnreg.top
-- name: 日本-24
+- name: 日本-23
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
