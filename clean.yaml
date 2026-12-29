@@ -17,7 +17,7 @@ proxies:
   servername: download-porter.hoyoverse.com
 - name: 香港-2
   type: vless
-  server: aws-sg.nekocloud.pw
+  server: aws-hk.nekocloud.pw
   port: 54322
   uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
   udp: true
@@ -32,6 +32,54 @@ proxies:
   network: tcp
   servername: download-porter.hoyoverse.com
 - name: 香港-3
+  type: vless
+  server: aws-sg.nekocloud.pw
+  port: 54322
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 9SyJKKpILp8ULkpBi7UeH5ed5i5IyNnwbNPKtTvu4S4
+    short-id: ceeebdff
+    support-x25519mlkem768: true
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 香港-4
+  type: vless
+  server: aws-sg.nekocloud.pw
+  port: 54322
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 9SyJKKpILp8ULkpBi7UeH5ed5i5IyNnwbNPKtTvu4S4
+    short-id: ceeebdff
+    support-x25519mlkem768: true
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 香港-5
+  type: vless
+  server: hkbn-1.ddns-go.de
+  port: 20140
+  uuid: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  skip-cert-verify: false
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 9SyJKKpILp8ULkpBi7UeH5ed5i5IyNnwbNPKtTvu4S4
+    short-id: ceeebdff
+    support-x25519mlkem768: true
+  network: tcp
+  servername: download-porter.hoyoverse.com
+- name: 香港-6
   type: vless
   server: cdn-jp-pook.domestic.nowhere-backend.xyz
   port: 6736
@@ -49,7 +97,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: www.microsoft.com
-- name: 香港-4
+- name: 香港-7
   type: vless
   server: aws-link1.lxyun.xyz
   port: 443
@@ -64,7 +112,7 @@ proxies:
     short-id: c8660f6e
   network: tcp
   servername: fastcdn.hoyoverse.com
-- name: 香港-5
+- name: 香港-8
   type: vless
   server: aws-link2.lxyun.xyz
   port: 443
@@ -79,7 +127,7 @@ proxies:
     short-id: 6afd82c0
   network: tcp
   servername: fastcdn.hoyoverse.com
-- name: 香港-6
+- name: 香港-9
   type: vless
   server: aws-link3.lxyun.xyz
   port: 443
@@ -94,7 +142,7 @@ proxies:
     short-id: 3206e665
   network: tcp
   servername: www.lamer.com.hk
-- name: 香港-7
+- name: 香港-10
   type: vless
   server: aws-link4.lxyun.xyz
   port: 443
@@ -109,7 +157,7 @@ proxies:
     short-id: a31b59fe
   network: tcp
   servername: www.lamer.com.hk
-- name: 香港-8
+- name: 香港-11
   type: vless
   server: aws-link5.lxyun.xyz
   port: 443
@@ -124,7 +172,7 @@ proxies:
     short-id: a49232a7
   network: tcp
   servername: fastcdn.hoyoverse.com
-- name: 香港-9
+- name: 香港-12
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -142,7 +190,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyhk1.fysingliky.com
-- name: 香港-10
+- name: 香港-13
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -160,7 +208,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyhk2.fysingliky.com
-- name: 香港-11
+- name: 香港-14
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -178,7 +226,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyhk3.fysingliky.com
-- name: 香港-12
+- name: 香港-15
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -196,7 +244,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyhk4.fysingliky.com
-- name: 香港-13
+- name: 香港-16
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -214,6 +262,48 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyhk5.fysingliky.com
+- name: 香港-17
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fyhk1
+    headers:
+      Host: fyhk1.fkdmgnreg.top
+  servername: fyhk1.fkdmgnreg.top
+- name: 香港-18
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fyhk2
+    headers:
+      Host: fyhk2.fkdmgnreg.top
+  servername: fyhk2.fkdmgnreg.top
 - name: 台湾-1
   type: vless
   server: aws-link28.lxyun.xyz
@@ -494,6 +584,48 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fysg2.fysingliky.com
+- name: 新加坡-18
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fysg1
+    headers:
+      Host: fysg1.fkdmgnreg.top
+  servername: fysg1.fkdmgnreg.top
+- name: 新加坡-19
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fysg2
+    headers:
+      Host: fysg2.fkdmgnreg.top
+  servername: fysg2.fkdmgnreg.top
 - name: 日本-1
   server: jpyh2.xn--9kqp42aims.top
   port: 20832
@@ -793,6 +925,48 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp3.fysingliky.com
+- name: 日本-22
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fyjp1
+    headers:
+      Host: fyjp1.fkdmgnreg.top
+  servername: fyjp1.fkdmgnreg.top
+- name: 日本-23
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fyjp2
+    headers:
+      Host: fyjp2.fkdmgnreg.top
+  servername: fyjp2.fkdmgnreg.top
 - name: 韩国-1
   server: kr-01.xn--9kqp42aims.top
   port: 65503
@@ -1016,30 +1190,12 @@ proxies:
   tls: true
   skip-cert-verify: false
   reality-opts:
-    public-key: hIGmE4im_vByuB5ibQly1iULHIEPXzIRucjFnyyi1VU
-    short-id: 914b1cdc7d
-  client-fingerprint: chrome
-  network: tcp
-  servername: fyus1.fysingliky.com
-- name: 美国-17
-  type: vless
-  server: fyasbk.bafege-jwhn.fyorewbewn.com
-  port: 443
-  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
-  alterId: 0
-  cipher: auto
-  udp: true
-  flow: xtls-rprx-vision
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  reality-opts:
     public-key: uIA70ziHkgQR9kJXoyu7O2143SadqI7lImFOlu_jmk8
     short-id: 4b840d
   client-fingerprint: chrome
   network: tcp
   servername: fyus2.fysingliky.com
-- name: 美国-18
+- name: 美国-17
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1057,7 +1213,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus3.fysingliky.com
-- name: 美国-19
+- name: 美国-18
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1075,7 +1231,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus4.fysingliky.com
-- name: 美国-20
+- name: 美国-19
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -1093,6 +1249,27 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyus5.fysingliky.com
+- name: 美国-20
+  type: vless
+  server: unamecf3.xn--ghqu5fm27b67w.com
+  port: 443
+  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
+  alterId: 0
+  cipher: auto
+  udp: true
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  ech-opts:
+    enable: true
+    query-server-name: cloudflare-ech.com
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /cf/fyus2
+    headers:
+      Host: fyus2.fkdmgnreg.top
+  servername: fyus2.fkdmgnreg.top
 - name: 英国-1
   type: vless
   server: cfyes.777078.xyz
