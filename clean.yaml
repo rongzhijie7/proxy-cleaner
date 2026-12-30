@@ -260,13 +260,15 @@ proxies:
   network: tcp
   servername: osxapps.itunes.apple.com
 - name: 新加坡-3
-  server: sg-gcp-01.xn--9kqp42aims.top
+  server: sg.xn--9kqp42aims.top
   port: 65502
   udp: true
   skip-cert-verify: false
-  sni: sg-gcp-01.xn--9kqp42aims.top
+  sni: sg.xn--9kqp42aims.top
   type: hysteria2
   password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+  obfs: salamander
+  obfs-password: OTA2ZjRiOGQ5MWYxNmQyZA==
 - name: 新加坡-4
   server: sg-gcp-01.xn--9kqp42aims.top
   port: 65502
@@ -276,6 +278,14 @@ proxies:
   type: hysteria2
   password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
 - name: 新加坡-5
+  server: sg-gcp-01.xn--9kqp42aims.top
+  port: 65502
+  udp: true
+  skip-cert-verify: false
+  sni: sg-gcp-01.xn--9kqp42aims.top
+  type: hysteria2
+  password: 7fe32c95-5838-42ca-bc0a-1608595a02ca
+- name: 新加坡-6
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -293,7 +303,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fysg1.fysingliky.com
-- name: 新加坡-6
+- name: 新加坡-7
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -311,7 +321,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fysg2.fysingliky.com
-- name: 新加坡-7
+- name: 新加坡-8
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -332,7 +342,7 @@ proxies:
     headers:
       Host: fysg1.fkdmgnreg.top
   servername: fysg1.fkdmgnreg.top
-- name: 新加坡-8
+- name: 新加坡-9
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
