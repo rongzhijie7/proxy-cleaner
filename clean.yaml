@@ -590,30 +590,12 @@ proxies:
   tls: true
   skip-cert-verify: false
   reality-opts:
-    public-key: UfvYLQqtd-K3fV8_3BIiGVGwtzjCuKjhHoGdt4FWAH4
-    short-id: 17c32ee67115ce
-  client-fingerprint: chrome
-  network: tcp
-  servername: fyjp1.fysingliky.com
-- name: 日本-13
-  type: vless
-  server: fyasbk.bafege-jwhn.fyorewbewn.com
-  port: 443
-  uuid: 19517a9f-dee0-4cb6-b09a-d9e338f4ed61
-  alterId: 0
-  cipher: auto
-  udp: true
-  flow: xtls-rprx-vision
-  encryption: none
-  tls: true
-  skip-cert-verify: false
-  reality-opts:
     public-key: ID-hA9PPnOoZBur91jxo86nAW04PIcAcwljCAW4YTlc
     short-id: 17c32ee67115ce
   client-fingerprint: chrome
   network: tcp
   servername: fyjp2.fysingliky.com
-- name: 日本-14
+- name: 日本-13
   type: vless
   server: fyasbk.bafege-jwhn.fyorewbewn.com
   port: 443
@@ -631,7 +613,7 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   servername: fyjp3.fysingliky.com
-- name: 日本-15
+- name: 日本-14
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
@@ -652,7 +634,7 @@ proxies:
     headers:
       Host: fyjp1.fkdmgnreg.top
   servername: fyjp1.fkdmgnreg.top
-- name: 日本-16
+- name: 日本-15
   type: vless
   server: unamecf3.xn--ghqu5fm27b67w.com
   port: 443
