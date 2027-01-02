@@ -8,7 +8,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /407a2d9d-fee4-5d45-a787-8158bc39b597
+    path: /3d12cad2-05d4-469e-b5b4-05ebff3fbf9e
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -21,7 +21,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /7428a772-e915-5642-b1d1-9ba8d722cba0
+    path: /c8462d65-0e61-5eff-bb73-4afd084f3e68
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -60,7 +60,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /8baa8a90-df5f-4dbb-8089-825fb7592b84
+    path: /c1c592aa-575d-5830-aec5-6de129ba7f2c
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -86,7 +86,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /da817d36-4182-4438-96a1-cb3220cd4ea2
+    path: /48b27e9e-1e69-5cc0-998f-6f1d1138a029
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -99,7 +99,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /5a0d0f69-55f8-4434-a3fc-6c583b985692
+    path: /da817d36-4182-4438-96a1-cb3220cd4ea2
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -112,7 +112,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /31f83ea2-6059-5c83-8271-b26b4eb00f99
+    path: /961fec53-0864-5d90-9da9-8bc55e926e45
     headers:
       Host: tms.dingtalk.com
   udp: true
@@ -125,7 +125,7 @@ proxies:
   cipher: auto
   network: ws
   ws-opts:
-    path: /648a76b3-e49c-5688-8bba-54e83438c834
+    path: /ab7552cf-33db-50cf-b6d0-7a5ed374fc97
     headers:
       Host: tms.dingtalk.com
   udp: true
